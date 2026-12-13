@@ -1,0 +1,1 @@
+{"name": "轻班表", "short_name": "轻班表", "lang": "zh-CN", "display": "standalone", "start_url": "./", "scope": "./", "theme_color": "#f4f7fc", "background_color": "#f4f7fc", "icons": [{"src": "./logo.png", "sizes": "192x192", "type": "image/png"}, {"src": "./large.png", "sizes": "512x512", "type": "image/png"}]}
