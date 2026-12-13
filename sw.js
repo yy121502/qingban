@@ -1,4 +1,4 @@
-const version='qingban-pages-3679c866f7f2', shell=['./','./manifest.webmanifest','./logo.png','./large.png'];
+const version='qingban-pages-0c78fc697b3d', shell=['./','./checklist.html','./manifest.webmanifest','./logo.png','./large.png'];
 const base=new URL('./',self.location).href, sizes={"engine.wasm": 11246032, "rec.bin": 10857958, "det.bin": 4745517, "engine.mjs": 24618};
 const rootNames=new Set(shell.map(u=>new URL(u,base).href));
 const work=new Map();
@@ -7,8 +7,17 @@ async function notify(value){
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
- await cache.add(new Request(base,{cache:'reload'}));
- await Promise.allSettled(shell.slice(1).map(u=>cache.add(new URL(u,base).href)));
+ const page=await fetch(new Request(base+'checklist.html',{cache:'reload'}));
+ if(!page.ok)throw Error('offline shell');
+ await cache.put(base,page.clone());await cache.put(base+'checklist.html',page);
+ for(const id of await caches.keys())if(id.startsWith('qingban-pages-')&&id!==version){
+  const old=await caches.open(id);
+  for(const file of Object.keys(sizes)){
+   let res=await old.match(base+file,{ignoreVary:true});
+   if(res)try{await cache.put(base+file,res)}catch{}
+  }
+ }
+ await Promise.allSettled(shell.slice(2).map(u=>cache.add(new URL(u,base).href)));
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

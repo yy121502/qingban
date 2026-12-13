@@ -44,6 +44,107 @@ button{-webkit-tap-highlight-color:transparent}progress{display:block}dialog{max
 
 
 @media(max-width:410px){footer span{font-size:12px}#privacy{display:none}}
+
+.modeTabs{display:flex;align-items:center;justify-content:center;width:fit-content;background:#e6ecf6;margin:15px auto 0;padding:4px;border-radius:13px;gap:4px}
+.modeTabs button{font-size:15px;width:138px;border:0;background:transparent;color:#50647f;min-height:38px;padding:7px 15px;border-radius:10px}
+.modeTabs button.active{background:white;color:#2658db;font-weight:650;box-shadow:0 1px 4px #1b39721a}
+.modeTabs svg{width:18px;height:18px}
+.personal{margin-top:15px}
+#stock{max-width:780px;margin:15px auto 0;padding-bottom:100px}
+.stockPanel{padding:21px 24px 15px}
+.stockTitle,.stockTools,.stockDock,#stockCats{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stockTitle h2{font-size:21px}
+.stockTitle .text{font-size:14px}
+#stockCats{margin:15px 0}
+#stockCats button{flex:1;color:#495b78;min-height:42px;padding:9px;gap:6px;font-size:15px}
+#stockCats b{font-weight:600}
+#stockCats button.active{background:#eaf0ff;border-color:#a9c0ff;color:#2355d8}
+#stockCats small{font:500 13px/1.2 Arial,sans-serif;color:inherit}
+#stockCats .done{color:#0a8560}
+.stockTools{margin-bottom:15px}
+.stockFind{display:flex;align-items:center;gap:9px;padding:0 12px;background:var(--soft);color:#6a7893;border-radius:10px;border:1px solid transparent;flex:1;min-width:0;height:42px}
+.stockFind:focus-within{border-color:#99b7f5}
+.stockFind svg{flex-shrink:0}
+.stockFind input[type=search]{color:var(--ink);font-size:16px;background:none;outline:0;border:0;padding:7px 0}
+#stockFilter{padding:8px 13px;font-size:14px;min-height:42px}
+#stockFilter[aria-pressed=true]{background:#fff2db;color:#9c4b03;border-color:#edc27b}
+.stockRow{display:grid;grid-template-columns:minmax(0,1fr) 84px 80px 52px;align-items:center;text-align:center;gap:14px;border-bottom:1px solid #e7edf4;min-height:63px;padding:7px 5px}
+.stockRow>span:first-child{text-align:left}
+.stockHead{color:#61718b;font-size:14px;font-weight:550;background:#f4f7fc;border-radius:8px;min-height:38px;border:0}
+.stockName{background:none;border:none;color:#20314c;font-weight:500;min-height:44px;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left;padding:4px 0;font-size:16px}
+.stockName small{color:#62728b;font-weight:400;font-size:14px;line-height:1.35}
+.stockRow input[type=text],.stockRow select{min-height:41px;font-size:16px;background-color:white;text-align:center;text-align-last:center;padding:6px 3px}
+.stockRow select{appearance:none;padding-right:15px;color:#425674;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2365748c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 5px center/13px}
+.stockTick{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.stockTick input[type=checkbox]{width:25px;height:25px;accent-color:#088660;cursor:pointer}
+.stockRow.done .stockName,.stockRow.done input[type=text]{color:#097754}
+.stockRow.done input[type=text]{background:#ecf9f4;border-color:#b9e4d4}
+.stockRow.filled input[type=text]{border-color:#e5b05d;background:#fffaf0}
+#stockAdd{margin:12px 0 0;font-size:15px;min-height:42px}
+#stockFoot{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 18px #2339590a;border-top:1px solid #e3e9f4;padding:12px 15px calc(12px + env(safe-area-inset-bottom));z-index:3}
+.stockDock{max-width:740px;margin:auto}
+.stockDock>div{display:flex;flex-direction:column;gap:2px}
+.stockDock b{font-size:16px}.stockDock small{font-size:13px}
+#stockFinish{padding:11px 27px;min-height:46px;font-size:16px}
+.stockEmpty{font-size:15px;color:var(--sub);text-align:center;padding:42px 12px}
+#stockResult{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:0 4px 12px;max-height:50vh;overflow:auto;user-select:text}
+.stockActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stockActions button{flex:1;padding:9px 10px;font-size:15px}
+.stockActive #planner,.stockActive #demoLoad,.stockActive #network,.stockActive main>footer{display:none!important}
+.stockActive #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+#stockHistory{color:#46546b;font-size:14px}
+#reviewBox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+#reviewBox button{font-size:14px;min-height:36px}
+#reviewBox span{font-size:14px;color:#925319;flex:1}
+#table .needsCheck{background:#fff3da;box-shadow:inset 0 0 0 1px #f0c781}
+#sourceCompare{position:relative;border-radius:10px;overflow:auto;max-height:36vh;border:1px solid var(--line);margin-bottom:12px}
+#sourceCompare img{width:100%;display:block;cursor:zoom-in}
+#sourceCompare img.zoom{width:185%;max-width:none;cursor:zoom-out}
+#verify{max-height:29vh}
+@media(max-width:800px){
+.modeTabs{margin:10px 0 0;width:100%;padding:3px}.modeTabs button{width:auto;flex:1;min-height:39px}
+#stock{margin-top:12px}.stockPanel{padding:13px 12px}.stockTitle h2{font-size:19px}
+#stockCats{gap:6px;margin:10px 0}#stockCats button{padding:7px 3px;min-height:44px;font-size:15px;gap:5px}
+#stockCats small{font-size:12px}.stockTools{margin-bottom:12px;gap:8px}
+.stockRow{grid-template-columns:minmax(0,1fr) 62px 57px 40px;gap:7px;padding:6px 0}
+.stockName{font-size:15px}.stockName small{font-size:13px}.stockHead{min-height:35px;font-size:13px}.stockHead span:first-child{padding-left:6px}
+.stockRow select{background-position:right 4px center}.stockFind{padding:0 9px}.stockFind input::placeholder{font-size:14px}
+.stockRow input[type=text]{padding:5px 2px}.stockTick{min-width:40px}.stockDock b{font-size:15px}
+.stockTitle .text{padding:4px}.mobilebar{margin-top:10px}
+#reviewBox span{flex:1 0 100%}#reviewBox button{flex:1}
+}
+@media(max-width:375px){
+.stockPanel{padding:11px 9px}.stockRow{grid-template-columns:minmax(0,1fr) 52px 51px 36px;gap:5px}
+.stockTick{min-width:36px}.stockRow select{background-size:11px}.stockName{font-size:14px}
+#stockCats button{font-size:14px;gap:3px}#stockCats small{font-size:11px}#stockFinish{padding:10px 17px}
+.stockTitle h2{font-size:17px}#stockFilter{padding:8px}
+}
+@media print{.modeTabs,#stockFoot,.stockTools,#stockNew,#stockAdd{display:none!important}}
+
+
+
+#reviewBox .good{color:#087655}
+#reviewBox #compare{color:#2555cf;background:#f3f7ff;border-color:#d1dfff}
+.compareLine{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:5px;align-items:center;margin:5px 0}
+.compareLine>b{font-size:13px;font-weight:550;text-align:center}
+.compareLine.labels{margin:12px 0 5px}.compareLine.labels>b{color:#5a6981}
+.compareLine input:not([type=checkbox]){padding:7px 1px;font-size:16px;width:100%;text-align:center}
+.compareLine input.uncertain{background:#fff5e1;border-color:#efbf63}
+.compareLine input.selected{border:1px solid #3462e3;outline:2px solid #c3d6ff}
+#quickNames{gap:4px}#quickNames button{min-width:32px;font-size:15px;padding:6px 9px}
+.reviewDetails{margin-top:12px;background:#f4f7fd;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere}.reviewDetails div{white-space:pre-wrap;margin-top:10px;line-height:1.8}
+.reviewDetails summary{cursor:pointer;color:#315fea}
+#staff{margin:5px auto 0}#reviewHint[hidden]{display:none!important}#reviewBox{justify-content:flex-end}
+@media(max-width:390px){.compareLine{gap:3px;grid-template-columns:29px minmax(0,1fr) minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}}
+
+.compareLine textarea[data-pos]{font-size:16px;line-height:1.4;resize:none;width:100%;min-height:38px;padding:6px 1px;text-align:center;overflow-wrap:anywhere}
+.compareLine textarea.uncertain{background:#fff5e1;border-color:#efbf63}
+.compareLine textarea.selected{border:1px solid #3462e3;outline:2px solid #c3d6ff}
+.stockRow .stockName{word-break:normal;text-wrap:pretty}
+#stockRows [type=text],#stockRows select,.stockTick{scroll-margin-bottom:120px}
+@media(max-width:430px){.stockName{letter-spacing:-.15px}.stockRow input[type=text]{font-variant-numeric:tabular-nums}}
+
+
 #network{font-size:13px;margin-top:12px;display:flex;align-items:center;gap:10px;justify-content:center;color:var(--sub);min-height:28px}
 #network button{min-height:26px;font-size:13px}
 #network[hidden]{display:none!important}
@@ -52,8 +153,8 @@ button{-webkit-tap-highlight-color:transparent}progress{display:block}dialog{max
 </style></head>
 <body>
 <header><div class="wrap nav"><div class="brand"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#3565ed"/><path d="M11 13a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" stroke="white" stroke-width="2.6"/><path d="M15 8v5m10-5v5M11 17h18m-13 7 3 3 5-6" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>轻班表</div>
-<div class="right"><span id="privacy"><i data-i="shield"></i><span id="local">本机识别，图片不上传</span></span><button id="history" class="text"><i data-i="clock"></i>历史班表</button><button id="help" class="icon" aria-label="使用帮助"><i data-i="help"></i></button></div></div></header>
-<main class="wrap">
+<div class="right"><span id="privacy"><i data-i="shield"></i><span id="local">本机识别，图片不上传</span></span><button hidden id="stockHistory" class="text"><i data-i="clock"></i>清单记录</button><button id="history" class="text"><i data-i="clock"></i>历史班表</button><button id="help" class="icon" aria-label="使用帮助"><i data-i="help"></i></button></div></div></header>
+<main class="wrap"><nav class="modeTabs" aria-label="切换功能"><button id="toRota"><i data-i="calendar"></i>我的班表</button><button id="toStock"><i data-i="text"></i>耗材清单</button></nav><div id="planner">
 <div class="mobilebar"><button class="primary" id="addMobile"><i data-i="scan"></i>选截图</button><button id="quickPhoto"><i data-i="camera"></i>拍照</button><button id="quickText"><i data-i="text"></i>粘贴文字</button></div>
 <div id="network" hidden><span id="info" role="status"></span><button class="text link" id="retry" hidden>重试</button></div><section class="panel personal">
 <div class="topline">
@@ -63,7 +164,7 @@ button{-webkit-tap-highlight-color:transparent}progress{display:block}dialog{max
 </div>
 <div class="cards" id="cards"></div>
 <div class="bottomline"><div id="summary"></div><button id="styleMobile" class="text link"><i data-i="style"></i>标注样式</button><button class="text link" id="style"><i data-i="style"></i>标注样式</button></div>
-<div id="alert" hidden></div>
+<div id="alert" hidden></div><div id="reviewBox" hidden><span id="reviewHint"></span><button id="compare">对照原图</button></div>
 </section>
 <div class="lower">
 <aside class="panel" id="importBox">
@@ -84,13 +185,31 @@ button{-webkit-tap-highlight-color:transparent}progress{display:block}dialog{max
 <div id="busy" hidden><div class="spinner"></div><b id="status" role="status"></b><progress id="progress" max="100"></progress><small>识别期间请保持页面打开</small></div>
 <div class="hint"><i data-i="calendar"></i><span>图片在本机识别。新班表默认使用下周一至周日。多段休息只取最后一段。</span></div>
 <button class="text link wide" id="check" hidden><i data-i="text"></i>核对识别原文</button>
-</aside>
+<button id="staff" class="text link wide">常用人名</button></aside>
 <section class="panel team" id="team"><div class="sectiontitle"><h2>全员班表</h2><div class="right teamBtns"><button id="undo" class="icon" title="撤销" aria-label="撤销"><i data-i="undo"></i></button><button id="copy"><i data-i="copy"></i>复制</button><button id="excel"><i data-i="download"></i>导出 Excel</button></div></div>
 <div class="tablewrap"><table id="table"></table></div>
 <div class="under"><small>点击单元格可修改</small><label><input id="follow" type="checkbox">随访同晚班</label></div>
 <div id="notesBox"><label for="notes">备注</label><textarea id="notes" rows="1" placeholder="添加培训、调休等说明…"></textarea></div>
 </section>
 </div>
+</div><section id="stock" hidden>
+ <div class="panel stockPanel">
+  <div class="stockTitle"><h2>耗材清单</h2><button id="stockNew" class="text link">新建清单</button></div>
+  <div id="stockCats" aria-label="耗材分类"></div>
+  <div class="stockTools"><label class="stockFind"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="stockSearch" type="search" placeholder="搜索全部耗材或规格" aria-label="搜索全部耗材或规格"></label>
+   <button id="stockFilter" aria-pressed="false">待核对</button>
+  </div>
+  <div class="stockHead stockRow"><span>品名与规格</span><span>数量</span><span>单位</span><span>核对</span></div>
+  <div id="stockRows"></div>
+  <button id="stockAdd" class="text link wide">＋ 添加耗材</button>
+ </div>
+ <div id="stockFoot">
+  <div class="stockDock">
+   <div><b id="stockTally">已核对 0 项</b><small id="stockPending">只生成已勾选项</small></div>
+   <button class="primary" id="stockFinish">生成清单</button>
+  </div>
+ </div>
+</section>
 <footer><span><i data-i="shield"></i><span id="cacheState">班表只保存在此浏览器</span></span><button class="text" id="demoLoad">查看示例</button></footer>
 </main>
 <input hidden type="file" id="file" accept="image/*"><input hidden type="file" id="photo" accept="image/*" capture="environment">
@@ -219,48 +338,166 @@ async function detect(c){
  }
  return rows.map(z=>{let d=(z.b-z.t)*.60;return {l:Math.max(0,z.l-d)*c.width/w,r:Math.min(w,z.r+d)*c.width/w,t:Math.max(0,z.t-d*.8)*c.height/h,b:Math.min(h,z.b+d*.8)*c.height/h}}).sort((a,b)=>a.t-b.t||a.l-b.l)
 }
-async function recognize(c,z,padding=.12){
+async function recognize(c,z,padding=.12,enhance=false){
  let dh=z.b-z.t,y=Math.max(0,z.t-dh*padding),x=Math.max(0,z.l-dh*padding),h=Math.min(c.height-y,dh*(1+2*padding)),w=Math.min(c.width-x,z.r-z.l+dh*padding*2);
  let rw=Math.max(16,Math.min(1560,Math.round(w*48/h))),W=Math.max(128,Math.ceil(rw/8)*8),n=48*W;
  let ctx=canvas(W,48).getContext('2d');
  ctx.drawImage(c,x,y,w,h,0,0,rw,48);
- let a=ctx.getImageData(0,0,W,48).data,arr=new Float32Array(3*n);
+ let a=ctx.getImageData(0,0,W,48).data;
+ if(enhance){
+  const lum=new Float32Array(n);
+  for(let i=0;i<n;i++)lum[i]=.299*a[4*i]+.587*a[4*i+1]+.114*a[4*i+2];
+  for(let i=0;i<n;i++){
+   let x=i%W,y=i/W|0,d=lum[i];
+   let avg=x>=3&&x<rw-3&&y>=3&&y<45?(lum[i-3]+lum[i+3]+lum[i-3*W]+lum[i+3*W])*.25:d;
+   a[i*4]=a[i*4+1]=a[i*4+2]=(d-151)*1.26+151+.85*(d-avg)
+  }
+ }
+ let arr=new Float32Array(3*n);
  for(let i=0;i<n;i++){
   if(i%W>=rw)continue;
   let k=z.dark?-1:1;
   arr[i]=k*(a[4*i+2]/127.5-1);arr[i+n]=k*(a[4*i+1]/127.5-1);arr[i+n*2]=k*(a[4*i]/127.5-1)
  }
  let ans=(await rec.run({[rec.inputNames[0]]:new ort.Tensor('float32',arr,[1,3,48,W])}))[rec.outputNames[0]];
- let a1=ans.data,d=ans.dims[2],last=-1,text='',scores=[];
+ let a1=ans.data,d=ans.dims[2],last=-1,text='',scores=[],alts=[];
  for(let i=0;i<a1.length;i+=d){
   let top=i;for(let j=i+1;j<i+d;j++)if(a1[j]>a1[top])top=j;
   let k=top-i;
-  if(k&&k!==last){text+=keys[k]||'';scores.push(a1[top])}
+  if(k&&k!==last){text+=keys[k]||'';scores.push(a1[top]);
+   let list={};
+   if(a1[top]<.965)for(let j=i+1;j<i+d;j++)if(j!==top&&a1[j]>.014)list[keys[j-i]]=a1[j];
+   alts.push(list)
+ }
   last=k
  }
- return {text:text.trim(),score:Math.min(1,...scores),avg:scores.reduce((a,b)=>a+b,0)/(scores.length||1)}
+ return {text:text.trim(),scores,alts,score:Math.min(1,...scores),avg:scores.reduce((a,b)=>a+b,0)/(scores.length||1)}
 }
-async function scan(c,report=()=>{},force=false){
+function scoreLine(row){
+ let stars=(row.text.match(/(?:星期|周|礼拜)[一二三四五六日天1-7]/g)||[]).length;
+ let blanks=(row.text.match(/(?:周[一二三四五六日])[,，。]/g)||[]).length;
+ return row.avg+.017*stars-.05*blanks+.003*Math.min(22,row.text.length)
+}
+const breakChar=/[\s,，、。.:：\/／!！]/u;
+function vote(runs){
+ let choices=[...runs].sort((a,b)=>scoreLine(b)-scoreLine(a));
+ let best=choices[0],usable=choices.filter(r=>r.text.length===best.text.length&&r.text.length===r.scores.length);
+ if(!usable.length)return {...best,uncertain:[]};
+ let target=[...best.text],uncertain=[],options=[];
+ for(let i=0;i<target.length;i++){
+  const cur=target[i],sums=new Map(),conf=new Map(),voters=new Map();
+  for(let r of usable){
+   let token=r.text[i],q=r.scores[i];if(!token)continue;
+   let sim=1;
+   if(token!==cur){
+    if(i>0&&r.text[i-1]!==target[i-1])sim*=.42;
+    if(i+1<target.length&&r.text[i+1]!==target[i+1])sim*=.42;
+   }
+   sums.set(token,(sums.get(token)||0)+sim*q);
+   voters.set(token,(voters.get(token)||0)+1);
+   conf.set(token,Math.max(conf.get(token)||0,q));
+   for(let [k,w] of Object.entries(r.alts?.[i]||{}))sums.set(k,(sums.get(k)||0)+sim*w*.63)
+  }
+  let sorted=[...sums].sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length)continue;
+  let [ch,val]=sorted[0];
+  if(cur!==ch&&(voters.get(ch)||0)>1&&val>(sums.get(cur)||0)*1.15)target[i]=ch;
+  const selected=target[i];
+  if(!breakChar.test(selected)&&((conf.get(selected)||0)<.83||sorted[1]?.[1]>val*.5||selected!==ch)){
+   uncertain.push(i);options[i]=sorted.slice(0,6)
+  }
+ }
+ return {...best,text:target.join(''),uncertain,options}
+}
+function byName(lines,roster){
+ let known=new Set(roster.filter(n=>n.length===1));
+ const occur=new Map();
+ for(let row of lines)for(let m of row.text.matchAll(/(?:周|星期|礼拜)[一二三四五六日天]([\u3400-\u9fff])(?=[,，。/、:：]|周|$)/g)){
+  let i=m.index+m[0].length-1;
+  if(!row.uncertain.includes(i))occur.set(m[1],(occur.get(m[1])||0)+1)
+ }
+ for(let [name,v] of occur)if(v>=2)known.add(name);
+ const seen=new Map();
+ for(const r of lines){
+  if(!/[周同休]/.test(r.text))continue;
+  for(let m of r.text.matchAll(/(?:[周同][一二三四五六日天]|[\/、])([\u3400-\u9fff])(?=全|半|休|[,，。\/、:：]|周|$)/g)){
+   if(!r.uncertain.includes(m.index+m[0].length-1))seen.set(m[1],(seen.get(m[1])||0)+1)
+  }
+ }
+ for(let [name,n] of seen)if(n>=2&&!/[周同晚休早班注]/.test(name))known.add(name);
+ for(let row of lines){
+  let arr=[...row.text];row.suspects=[];
+  for(let i of row.uncertain){
+   let ch=arr[i],left=row.text.slice(0,i),right=row.text.slice(i+1);
+   if(!ch||!/(?:[周同][一二三四五六日天]|[\/、，,]|^)$/.test(left)||! /^(?:[,，。\/、:：]|周|半|休|全|$)/.test(right))continue;
+   if(!/[\u3400-\u9fff]/.test(ch)||/[周同晚休早班注]/.test(ch))continue;
+   let opts=row.options?.[i]||[];
+   const possible=opts.filter(([k])=>known.has(k)),top=opts[0]?.[1]||0;
+   if(!known.has(ch)&&possible.length===1&&possible[0][1]>=Math.max(.21,top*.45))arr[i]=possible[0][0];
+   row.suspects.push(arr[i])
+  }
+  row.text=arr.join('');
+  delete row.alts;delete row.options;delete row.scores
+ }
+ return lines
+}
+function grade(rows){
+ let s=rows.map(z=>z.text).join('\n'),points=0;
+ try{
+  let v=Rota.parse(s);
+  for(let r of v.rows)for(let k=0;k<4;k++){
+   let val=r[k];
+   if(!val)continue;
+   points+=val.length>14?-5:k<2?(val.length<4?5:-1):k===2?3:v.follow?0:2
+  }
+  return points-3*Rota.analyze(v).marks.length
+ }catch{return -100}
+}
+async function scan(c,report=()=>{},force=false,roster=[]){
  report(3,rec?'启动本地识别':'准备识别，首次需加载模型');await tick();await init();
  let lines=force?[]:bubbles(c),auto=lines.length>=2;
  if(!auto){report(10,'定位文字');await tick();lines=await detect(c)}
  if(lines.length>125)throw Error('图片里的文字太多，请裁剪到一周的排班区域。');
  let results=[];
  for(let i=0;i<lines.length;i++){
-  report(15+Math.floor(i/lines.length*82),'正在识别第 '+(i+1)+' / '+lines.length+' 行');
-  await tick();let row=await recognize(c,lines[i],auto?.12:.028);
-  if(row.avg<.95||row.score<.68){
-   let alt=await recognize(c,lines[i],auto?.055:.10);
-   if(alt.avg>row.avg&&alt.text.length>=row.text.length-1)row=alt
+  report(15+Math.floor(i/lines.length*81),'正在识别第 '+(i+1)+' / '+lines.length+' 行');await tick();
+  let z=lines[i],r=await recognize(c,z,auto?.12:.028),runs=[r],fine=z.b-z.t<=13;
+  if(r.avg<.95||r.score<.68){
+   let alt=await recognize(c,z,auto?.055:.10);runs.push(alt);
+   if(alt.avg>r.avg&&alt.text.length>=r.text.length-1)r=alt
   }
-  if(row.text&&row.avg>.53)results.push(row)
+  if(!r.text||r.avg<=.53)continue;
+  if(fine||r.score<.78||r.avg<.94||runs.length>1&&runs[0].text!==runs[1].text){
+   runs.push(await recognize(c,z,auto?.155:.052,true))
+  }
+  if(z.b-z.t<=11&&r.avg<.965&&/[\u3400-\u9fff]/.test(r.text)){
+   runs.push(await recognize(c,z,auto?.24:.14,true),await recognize(c,z,auto?.055:.02,true))
+  }
+  let chosen=vote(runs),tips=[...(chosen.uncertain||[])];
+  if(r.text.length===chosen.text.length&&r.text.length===r.scores.length){
+   let chars=[...r.text];
+   for(let j=0;j<chars.length;j++)if(chars[j]!==chosen.text[j]){
+    if(r.scores[j]<.81&&runs.filter(x=>x.text[j]===chosen.text[j]).length>=2)chars[j]=chosen.text[j];
+    tips.push(j)
+   }
+   chosen.text=chars.join('');
+  }else{chosen.text=r.text;chosen.options=[];tips=[];if(runs.some(x=>x.text!==r.text))tips.push(0)}
+  chosen.uncertain=[...new Set(tips)];
+  results.push({...chosen,rect:[z.l/c.width,z.t/c.height,z.r/c.width,z.b/c.height],small:z.b-z.t<=11})
  }
- if(auto&&(results.map(z=>z.text).join('').match(/(?:周|星期|礼拜)[一二三四五六日天1-7]/g)||[]).length<3)return scan(c,report,true);
- report(100,'识别完成');return results
+ let rows=byName(results,roster);
+ if(auto&&!force&&grade(rows)<78){
+  report(75,'核对疑似漏行');
+  try{
+   const alt=await scan(c,n=>report(76+Math.floor(n*.23),'核对早晚班与休息名单'),true,roster);
+   if(grade(alt)>grade(rows)+1.5)rows=alt
+  }catch(e){if(!rows.length)throw e}
+ }
+ report(100,'识别完成');return rows
 }
+
 return {read,scan,bubbles}
 })();
-
 </script>
 <script>
 /* 将微信按班次叙述的周班表转成按天的原始单元格。保留半天、活动和备注。 */
@@ -274,6 +511,35 @@ function clean(s){return s.replace(/[，,、/；。:：\s]+$/g,'').replace(/^[�
 function parse(raw){
  let item=blank(),rows=item.rows,flags=item.flags;
  let s=raw.normalize('NFKC').replace(/\r/g,'').replace(/[ \t\u200b]/g,'').replace(/／|\\|\|/g,'/').replace(/体(?=[:/])/g,'休').replace(/(?:星期|礼拜)(?=[一二三四五六日天1-7])/g,'周').replace(/周天/g,'周日').replace(/周([1-7])/g,(_,n)=>days[n-1]).replace(/周\n+([一二三四五六日])/g,'周$1').replace(/([早晚休])\n+(班|息|:)/g,'$1$2').replace(/随\n*访\n*排\n*班/g,'随访排班');
+
+ // Fix broken weekday tokens and delimiters before partitioning shifts.
+ s=s.replace(/星\n*期\n*|礼\n*拜\n*/g,(token,at)=>/[一二三四五六日天1-7]/.test(s[at+token.length]||'')?'周':token)
+    .replace(/(^|[\n:，,。;])(早|晚|休|随访)(班|息)?\s*[;；，,。](?=周)/g,'$1$2$3:')
+    .replace(/(?:週|同|问|间|闯|网|洞|调|固|間|用|闷|闰|向|舟|闽|河|回|因|闹|闫|润|阁|何|闻|围)\n*(?=[一二三四五六日天1-7])/g,'周')
+    .replace(/周\n*([一二三四五六日天1-7])/g,(_,n)=>n==='天'?'周日':/\d/.test(n)?days[n-1]:'周'+n)
+    .replace(/周\n*([目曰口旦])/g,'周日').replace(/周\n*[-—－–]/g,'周一').replace(/周\n*([兰])/g,'周三')
+    .replace(/(早|晚|休|随访)\n+(班|息|排班)/g,'$1$2').replace(/(早|晚)斑(?=[:周])/g,'$1班')
+    .replace(/(^|[,，。;:\n])(体)(?=息?[:周])/g,'$1休')
+    .replace(/(^|[,，。;:\n])(单)(?=周一)/g,'$1早')
+    .replace(/(^|[,，。;:\n])(院|皖)班(?=[:周])/g,'$1晚班')
+    .replace(/(周[一二三四五六日])[:：]+/g,'$1')
+    .replace(/(周[一二三四五六日])\n+(?=[\u3400-\u9fff])/g,'$1')
+    .replace(/(周[一二三四五六日])(?=[,，])/g,'$1');
+ const dayParts=[...s.matchAll(/周([一二三四五六日])(?=[:，,、]*(?:早班?|晚班?|休息?)(?![周,，]))/g)];
+ if(dayParts.length>1&&!/(?:早班?|晚班?|休息?)[:：]*周[一二三四五六日]/.test(s)){
+   let fields=[[],[],[],[]],after='';
+   for(let j=0;j<dayParts.length;j++){
+     const h=dayParts[j],data=s.slice(h.index+2,dayParts[j+1]?.index??s.length).split(/(?:备注|注|注意):/);
+     if(data.length>1)after=data.slice(1).join('\n');
+     let pieces=[...data[0].matchAll(/早班?|晚班?|休息?|随访(?:排班)?/g)];
+     pieces.forEach((m,ix)=>{
+       let k=m[0].startsWith('早')?0:m[0].startsWith('晚')?1:m[0].startsWith('休')?2:3;
+       let name=clean(data[0].slice(m.index+m[0].length,pieces[ix+1]?.index));
+       if(name)fields[k].push('周'+h[1]+name)
+     })
+   }
+   s=fields.map((f,k)=>f.length?types[k]+':'+f.join(','):'').filter(Boolean).join('\n')+(after?'\n注:'+after:'')
+ }
  const head=/(休\/早班?|早班?|晚班?|休息|休假|休|随访(?:排班|班)?|备注|注意|注)(?:[:：]+|(?=\n*周[一二三四五六日]))/g;
  let hs=[...s.matchAll(head)].filter(h=>!(/^休/.test(h[1])&&/[^,，、\n:：;；]/.test(s[h.index-1]||'')&&!h[0].includes(':')&&!h[1].includes('早')&&s[h.index-1]!=='班'));
  let start=hs.find(h=>!/注/.test(h[1]));
@@ -288,14 +554,16 @@ function parse(raw){
  let notes=[],seen=new Set();
  function addNote(str){
   str=str.trim().replace(/^\s*注(?:意)?[:：]/,'').replace(/\n(?:排班|可按住.*|通话.*)$/g,'').trim();
-  if(str)notes.push(str.replace(/([，,、/和做])\n/g,'$1').replace(/\n(?=库移动|好台账|礼拜|好日常)/g,''))
+  if(str)notes.push(str.replace(/([，,、/和做])\n/g,'$1').replace(/([^。！？!?,，\n]{13,})\n(?=.{1,9}(?:\n|$))/g,'$1'))
  }
  for(let i=0;i<hs.length;i++){
   let head=hs[i],tag=head[1],body=s.slice(head.index+head[0].length,hs[i+1]?.index??limit).trim();
   if(tag.includes('注')){addNote(body);continue}
   let k=tag.includes('早')?0:tag.startsWith('晚')?1:tag.startsWith('休')?2:3;
   if(tag.includes('/'))flags.push('“休/早”暂列为早班，请确认原意。');
-  if(seen.has(k)){
+  if(seen.has(k)&&k!==2&&body.includes('周')&&!body.includes('周一')){
+   flags.push(types[k]+'有补充段，请核对是否同一周。');
+  }else if(seen.has(k)){
    rows.forEach(r=>r[k]='');
    flags.push(types[k]+'出现多段，已按最后一段填写。');
   }seen.add(k);
@@ -306,6 +574,7 @@ function parse(raw){
    rows[0][2]=clean(body.slice(0,dm[0].index)).replace(/\n/g,'').replace(/[,、]/g,'/');
    flags.push('首条休息未写星期，已暂放周一，请核对。')
   }
+  if(k<2&&dm[0]?.[1]==='二'&&clean(body.slice(0,dm[0].index)).length>0)flags.push(types[k]+'开头缺少周一，请确认原文。');
   if(!dm.length){
    if(k===3&&/^(同|由)?(上)?晚班/.test(body)){item.follow=true;continue}
    addNote(tag+'：'+body);flags.push(types[k]+'未找到星期，原文已放入备注。');continue
@@ -317,8 +586,8 @@ function parse(raw){
     while(end<chunks.length&&(/[、,/，]$/.test(chunks[end-1])||/^(半天?|全[天休]?|休|天|班|培训)$/.test(chunks[end])||chunks[end].length<=2&&chunks[end-1].length===1))end++;
     addNote(chunks.slice(end).join('\n'));word=chunks.slice(0,end).join('')
    }
-   word=clean(word).replace(/\n/g,'').replace(/[,、，]+/g,'/').replace(/\/+/g,'/').replace(/^(?:无|空|-|—)$/,'');
-   if(word.length>16)flags.push(days[d]+types[k]+'内容较长，请检查是否混入备注。');
+   word=clean(word).replace(/\n/g,'').replace(/[,:。;、，]+/g,'/').replace(/\/+/g,'/').replace(/^(?:无|空|-|—)$/,'');
+   if((k!==2&&word.length>4)||word.length>16)flags.push(days[d]+types[k]+'内容较长，请检查是否混入备注。');
    if(rows[d][k])flags.push(days[d]+types[k]+'重复，已使用后一次记录。');
    rows[d][k]=word
   }
@@ -345,9 +614,9 @@ function tokens(v,known){
  }return list
 }
 function analyze(item){
- let known=new Set();
+ let known=new Set(item.confirmedNames||[]);
  for(let k of [0,1,3])for(let r of item.rows)parts(r[k]).filter(n=>!['-','—','无'].includes(n)).forEach(n=>known.add(n));
- let people=new Set(known),flags=[...item.flags],marks=[];
+ let people=new Set(),flags=[...item.flags],marks=[];
  let daysData=item.rows.map((row,i)=>{
   let map=new Map(),byType=row.map((v,k)=>k===2?tokens(v,known):parts(v).map(name=>({name,kind:'shift',suffix:''})).filter(o=>!['无','—','-'].includes(o.name)));
   byType.forEach((p,k)=>p.forEach(o=>{
@@ -418,7 +687,7 @@ function personal(a,who,st){
  return a.rows.map((r,i)=>{
   let all=(meta.daysData[i].get(who)||[]),result=all.filter(o=>o.k!==3);
   if(!result.some(o=>o.k<2||o.k===2&&o.kind!=='event')){
-   if(!result.length)result.push({k:r[0]&&r[1]?4:5})
+   if(!result.length)result.push({k:r[0]&&r[1]&&!(a.unclear||[]).includes(i)?4:5})
   }
   result.push(...all.filter(o=>o.k===3));
   let d=Rota.plus(a.date,i),has=k=>all.some(o=>o.k===k);
@@ -572,7 +841,7 @@ function render(){
    return '<td><button class="cell '+(!items.length?'empty':'')+'" data-day="'+i+'" data-key="'+k+'" aria-label="'+label+Rota.types[k]+' '+esc(s||'空')+'">'+(items.map(n=>'<span class="tag '+((k===2?Rota.tokens(n,new Set(data.people)).some(o=>o.name===who):n===who)?'me':'')+'" style="'+css(k,st)+'">'+esc(n)+'</span>').join('')||'—')+'</button></td>'
   }).join('')+'</tr>'
  }).join('')+'</tbody>';
- $('notes').value=a.notes;grow();$('undo').disabled=!undo.length;$('follow').checked=a.follow;$('check').hidden=!a.source;
+ $('notes').value=a.notes;grow();$('undo').disabled=!undo.length;$('follow').checked=a.follow;$('check').hidden=!a.source;showReview();
 }
 function showItem(item,write=true){a=item;undo=[];if(write)save();render();scrollHome()}
 function choosePerson(){
@@ -595,7 +864,7 @@ function edit(i,focus=0){
  $('clearCell').onclick=()=>$('f'+k).value='';
  $('confirm').onclick=()=>{
   let row=r.map((v,j)=>$('f'+j).value.trim());
-  update(()=>{if(r[3]!==row[3])a.follow=false;if(a.follow)row[3]=row[1];a.rows[i]=row});
+  update(()=>{if(r[3]!==row[3])a.follow=false;if(a.follow)row[3]=row[1];a.rows[i]=row;if(a.risk){a.unclear=(a.unclear||[]).filter(d=>d!==i);a.risk=a.risk.filter(p=>!p.startsWith(i+'-'));if(!a.risk.length)a.warning=''}});
   close()
  }
 }
@@ -635,14 +904,14 @@ $('drop').onclick=$('fileBtn').onclick=()=>$('file').click();$('camera').onclick
 $('addMobile').onclick=()=>{if(!busy)$('file').click()};
 $('quickPhoto').onclick=()=>{if(!busy)$('photo').click()};
 $('quickText').onclick=()=>{if(busy)return;switchTab('txt');$('raw').focus();$('importBox').scrollIntoView({block:'start'})};
-function acceptText(text,replace=false,rows=[]){
+function acceptText(text,replace=false,rows=[],canvas=null){
  try{
   if(!text.trim())throw Error('没有读到文字，请换清晰的截图或粘贴排班原文。');
-  let item=Rota.parse(text);
+  let item=Rota.parse(text);examine(item,rows);
   if(rows.some(x=>x.score<.55&&x.text.length>2&&item.source.includes(x.text)))item.flags.push('部分文字不清晰，请核对识别原文。');
   if(replace){item.date=a.date;item.id=a.id;remember();a=item;save();render();scrollHome()}
   else{let personList=Rota.analyze(item).people;db.who=homePerson!=='云'?homePerson:personList.includes(db.who)?db.who:personList[0]||homePerson;showItem(item)}
-  $('raw').value='';switchTab('img');toast((replace?'已重新整理':'已生成下周班表')+'，请核对姓名和休息日')
+  if(canvas){rememberPhoto(canvas,rows,item);showReview()}$('raw').value='';switchTab('img');toast((replace?'已重新整理':'已生成下周班表')+'，请核对姓名和休息日')
  }catch(e){
   switchTab('txt');$('raw').value=text.slice(0,8000);
   open('请核对排班文字','<p>'+esc(e.message)+'</p><p>请确保图片正向清晰，尽量只保留排班气泡。也可以粘贴微信文字。</p>'+actions('检查文字','<button id="again">重新选图</button>'));
@@ -657,10 +926,8 @@ async function importFile(file){
  if(innerWidth<=800)$('importBox').scrollIntoView({block:'start'});
  try{
   let c=await Vision.read(file),cb=(pct,msg)=>{$('progress').value=pct;$('status').textContent=msg};
-  let rows=await Vision.scan(c,cb),s=rows.map(x=>x.text).join('\n');
-  let count=x=>(x.match(/(?:周|星期|礼拜)[一二三四五六日天1-7]/g)||[]).length;
-  if(count(s)<12&&Vision.bubbles(c).length>=2){let alt=await Vision.scan(c,cb,true);if(count(alt.map(x=>x.text).join(''))>count(s))rows=alt}
-  busy=false;switchTab('img');acceptText(rows.map(x=>x.text).join('\n'),false,rows)
+  let rows=await Vision.scan(c,cb,false,staffHints());
+  busy=false;switchTab('img');acceptText(rows.map(x=>x.text).join('\n'),false,rows,c)
  }catch(e){
   busy=false;switchTab('img');
   open('图片识别未完成','<p>请检查网络和图片清晰度。也可以在相册中打开截图，选中并拷贝排班文字，再粘贴到程序里。</p><small>'+esc(e.message)+'</small>'+actions('粘贴文字','<button id="again">重新选图</button>'));
@@ -668,8 +935,8 @@ async function importFile(file){
  }
 }
 for(let id of ['file','photo'])$(id).onchange=e=>{let file=e.target.files[0];e.target.value='';importFile(file)};
-document.addEventListener('paste',e=>{if(modal.open)return;let im=e.clipboardData?.files[0];if(im?.type.startsWith('image/')){e.preventDefault();importFile(im)}});
-for(let ev of ['dragover','dragleave','drop'])document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop'&&!modal.open)importFile(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{if(modal.open||!$('stock').hidden)return;let im=e.clipboardData?.files[0];if(im?.type.startsWith('image/')){e.preventDefault();importFile(im)}});
+for(let ev of ['dragover','dragleave','drop'])document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop'&&!modal.open&&$('stock').hidden)importFile(e.dataTransfer.files[0])});
 $('new').onclick=()=>{showItem(Rota.blank());toast('已新建下周空表，点击日期填写')};
 $('demoLoad').onclick=()=>{db.who=homePerson;showItem(demo())};
 $('history').onclick=function history(){
@@ -707,6 +974,315 @@ $('copy').onclick=async()=>{
  catch{open('复制全员班表','<textarea id="copyArea" rows="9">'+esc(s)+'</textarea><p>长按文字并选择复制。</p>'+actions('复制'));$('copyArea').select();$('confirm').onclick=()=>{$('copyArea').select();if(document.execCommand('copy')){close();toast('已复制')}}}
 };
 $('help').onclick=()=>open('使用帮助','<p><b>导入一周</b><br>每次选择一张正向的微信排班截图，或拍摄清楚的文字。可识别“早、晚、休、随访”后面按星期列人名的格式。手写和复杂网格表请改用文字录入。</p><p><b>日期与班次</b><br>以本机提交日的下一个周一为起点。点击日期可改周。两段休息只用最后一段。只有原文明确提到随访由晚班负责，才自动联动。</p><p><b>查看个人班表</b><br>点击名字可换人。当天早晚班都有记录，且本人未列入早、晚、休时，显示正常班。早晚班缺失时，无明确安排的日期会显示待核对。半休和随访可与其他安排并列。</p><p><b>保存</b><br>点击日期卡片或表格任意格修改。导出 Excel 包含个人和全员两张表。历史只在本设备当前浏览器保存，请及时导出备份。</p><p><b>手机使用</b><br>在 Safari 中打开本页，可以通过分享菜单添加到主屏幕。首次请联网，等待页面底部提示离线可用。清理浏览器缓存后需要重新联网。不同浏览器和主屏幕应用的本地记录可能分开保存。</p>');
+// 可选的常用名单仅用于排查疑似错字，原图只在本次页面内显示。
+let comparePhoto=null,photoFor='',originalOcr='';
+const staffList=()=>Array.isArray(db.staff)?db.staff:[];
+function staffHints(){
+ let names=[...staffList(),db.who,homePerson];
+ for(let saved of db.items.slice(0,12))if(saved.reviewed)names.push(...Rota.analyze(saved).people);
+ return [...new Set(names)].filter(n=>n&&n!=='云'&&n.length<=4)
+}
+function examine(item,lines){
+ if(!lines.length)return;
+ let risky=new Set(),unfamiliar=new Set(),team=staffList(),signals=[];
+ const review=(i,k)=>risky.add(i+'-'+k);
+ if(team.length)item.confirmedNames=team.slice();
+ let data=Rota.analyze(item),frequencies=new Map();
+ let allLines=lines.filter(x=>/(周|同|星期|早|晚|班|休|半)/.test(x.text));
+ const small=allLines.filter(x=>x.small).length>=Math.max(2,allLines.length*.48);
+ const weak=allLines.filter(x=>x.avg<.88||x.uncertain?.length>1);
+ const trouble=new Set(lines.flatMap(x=>x.suspects||[]));
+ for(let [i,map] of data.daysData.entries())for(let [n,values] of map)frequencies.set(n,(frequencies.get(n)||0)+values.length);
+ let brief=[...frequencies.keys()].filter(n=>n.length===1).length>=3;
+ for(let [i,map] of data.daysData.entries()){
+  let row=item.rows[i];
+  for(let k of [0,1])if(!row[k])review(i,k);
+  for(let [name,assignments] of map){
+   let strange=team.length&&!team.includes(name);
+   let rare=brief&&(frequencies.get(name)===1&&frequencies.size>5||name.length>=2&&name.length<=5);
+   let blurry=[...name].some(c=>trouble.has(c));
+   if(strange||rare||blurry||name.length>5||/[周:!：?？!0-9]/.test(name)){
+    if(strange||rare)unfamiliar.add(name);
+    for(let q of assignments)review(i,q.k)
+   }
+  }
+
+ }
+ const needsMonday=item.flags.some(f=>f.includes('暂放周一')||f.includes('休/早'));
+ if(unfamiliar.size)signals.push('请核对人名「'+[...unfamiliar].slice(0,5).join('、')+'」');
+ if(!data.people.includes(db.who)&&!data.people.includes(homePerson))signals.push('没有识别到当前姓名');
+ if(small||weak.length>2)signals.push('截图文字偏小或模糊，建议换原图或粘贴排班文字');
+ else if(trouble.size||risky.size&&!signals.length)signals.push('请核对标出的班次');
+ if(weak.length>2||small){
+  for(let i=0;i<7;i++)for(let k=0;k<3;k++)if(item.rows[i][k])review(i,k)
+ }
+ if(item.rows.every(r=>!r[2])&&item.rows.some(r=>r[0]||r[1]))for(let i=0;i<7;i++)review(i,2);
+ item.unclear=[...new Set([...risky].map(p=>+p[0]))];
+ for(let i of data.marks){
+  for(let assignments of data.daysData[i].values()){
+   if(assignments.some(x=>x.k===0)&&assignments.some(x=>x.k===1)||assignments.some(x=>x.k===2&&x.kind==='full')&&assignments.some(x=>x.k!==2))for(let x of assignments)review(i,x.k)
+  }
+ }
+ if(needsMonday)review(0,item.flags.some(f=>f.includes('休/早'))?0:2);
+ item.photo=true;
+ item.risk=[...risky];
+ item.warning=signals.join('，');
+}
+function rememberPhoto(c,rows,item){
+ comparePhoto=null;photoFor='';originalOcr='';
+ if(!c)return;
+ const rel=rows.filter(r=>r.rect&&/(周|同|班|星期|半|休|早|晚|随访)/.test(r.text));
+ const y1=rel.length?Math.max(0,Math.min(...rel.map(r=>r.rect[1]))-.035):0;
+ const y2=rel.length?Math.min(1,Math.max(...rel.map(r=>r.rect[3]))+.065):1;
+ const x1=rel.length?Math.max(0,Math.min(...rel.map(r=>r.rect[0]))-.04):0;
+ const x2=rel.length?Math.min(1,Math.max(...rel.map(r=>r.rect[2]))+.06):1;
+ const snap=document.createElement('canvas');snap.width=Math.max(1,Math.round(c.width*(x2-x1)));snap.height=Math.max(1,Math.round(c.height*(y2-y1)));
+ snap.getContext('2d').drawImage(c,c.width*x1,c.height*y1,snap.width,snap.height,0,0,snap.width,snap.height);
+ comparePhoto=snap.toDataURL('image/jpeg',.93);photoFor=item.id;originalOcr=item.source;
+}
+function showStaff(){
+ open('常用人名','<p>填写排班里使用的姓名或简称，用空格或顿号分开。识别后会标出名单以外的人名，方便检查。可留空。</p>'+field('核对名单',staffList().join('、'),'staffInput','maxlength="180" placeholder="如：安、林、方、唐"')+'<small>名单只保存在当前浏览器。对照原图确认后再使用。</small>'+actions('保存名单'));
+ $('confirm').onclick=()=>{
+  db.staff=[...new Set(Rota.parts($('staffInput').value.trim()))].filter(s=>s.length<=12);persist();close();toast(db.staff.length?'已保存 '+db.staff.length+' 个常用人名':'已清空常用名单')
+ }
+}
+function reviewItem(){
+ let hasPhoto=comparePhoto&&photoFor===a.id;
+ let groups=[...new Set([...staffList(),...Rota.analyze(a).people,db.who])].filter(n=>n.length<6).slice(0,24);
+ let temp=clone(a.rows),risk=new Set(a.risk||[]),follow=a.follow;
+ const html=Rota.days.map((d,i)=>'<div class="compareLine"><b>'+d+'</b>'+[0,1,2,3].map(k=>'<input data-pos="'+i+'-'+k+'" aria-label="'+d+Rota.types[k]+'" class="'+(risk.has(i+'-'+k)?'uncertain':'')+'" value="'+esc(temp[i][k])+'" maxlength="100">').join('')+'</div>').join('');
+ open(hasPhoto?'对照原图核对':'核对班次',
+  (hasPhoto?'<div id="sourceCompare"><img alt="本次截图中的排班区域，点击放大" src="'+comparePhoto+'"></div>':'')+
+  '<small>'+(hasPhoto?'点图放大。':'')+'可直接改表格，橙色格请优先核对。</small>'+
+  '<div class="compareLine labels"><b></b><b>早</b><b>晚</b><b>休息</b><b>随访</b></div>'+html+
+  '<div class="choices" id="quickNames">'+groups.map((n,i)=>'<button data-name="'+i+'">'+esc(n)+'</button>').join('')+'</div>'+
+  '<small>点格子再点人名。休息可多选，半休写成“安半”。</small>'+
+  '<details class="reviewDetails"><summary>查看排班原文</summary><div>'+esc(originalOcr&&hasPhoto?originalOcr:a.source)+'</div></details>'+
+  '<div class="rowBtns"><button id="editDetected">改原文</button><button class="primary" id="confirm">核对并保存</button></div>');
+ if(hasPhoto)$('sourceCompare').onclick=e=>{if(e.target.tagName==='IMG')e.target.classList.toggle('zoom')};
+ let target=null;
+ function wrapRest(el){
+  if(!el.dataset.pos.endsWith('-2'))return;
+  el.style.height='auto';el.style.height=Math.min(136,el.scrollHeight+3)+'px'
+ }
+ body.querySelectorAll('input[data-pos$="-2"]').forEach(el=>{
+  const area=document.createElement('textarea');
+  area.rows=1;area.value=el.value;area.maxLength=100;area.dataset.pos=el.dataset.pos;
+  area.className=el.className;area.setAttribute('aria-label',el.getAttribute('aria-label'));el.replaceWith(area);wrapRest(area)
+ });
+ function changed(input){
+  wrapRest(input);let [i,k]=input.dataset.pos.split('-').map(Number);temp[i][k]=input.value.trim();
+  if(k===3)follow=false;
+  if(k===1&&follow){temp[i][3]=temp[i][1];body.querySelector('[data-pos="'+i+'-3"]').value=input.value}
+  input.classList.remove('uncertain')
+ }
+ body.querySelectorAll('[data-pos]').forEach(input=>{
+  input.onfocus=()=>{body.querySelector('.compareLine .selected')?.classList.remove('selected');target=input;input.classList.add('selected');input.select()};
+  input.oninput=()=>changed(input)
+ });
+ $('quickNames').onclick=e=>{let b=e.target.closest('[data-name]');if(!b)return;
+  if(!target){target=body.querySelector('[data-pos].uncertain')||body.querySelector('[data-pos]');target.focus()}
+  if(target.dataset.pos.endsWith('-2')){const n=groups[+b.dataset.name];let names=Rota.parts(target.value);target.value=(names.includes(n)?names.filter(x=>x!==n):[...names,n]).join('/')}
+  else target.value=groups[+b.dataset.name];
+  changed(target)
+ };
+ $('confirm').onclick=()=>{
+  update(()=>{a.rows=temp;a.follow=follow;a.reviewed=true;a.risk=[];a.unclear=[];a.warning='';a.flags=(a.flags||[]).filter(v=>v.includes('出现多段'));a.confirmedNames=staffList().slice()});
+  close();toast('核对结果已保存')
+ };
+ $('editDetected').onclick=()=>$('check').click()
+}
+$('staff').onclick=showStaff;
+$('compare').onclick=reviewItem;
+function showReview(){
+ let show=!!a.source&&!a.demo;
+ $('reviewBox').hidden=!show;
+ if(!show)return;
+ const text=$('reviewHint');text.textContent=a.warning||(a.reviewed?'已核对':a.risk?.length?'请核对橙色单元格':'');
+ text.hidden=!text.textContent;text.classList.toggle('good',!!a.reviewed);
+ $('compare').textContent=comparePhoto&&photoFor===a.id?'对照原图':'核对班次';
+ for(let pos of a.risk||[]){
+  let [d,k]=pos.split('-');$('table').querySelector('[data-day="'+d+'"][data-key="'+k+'"]')?.classList.add('needsCheck')
+ }
+}
+
+
+// Local-only checklist. Values are never placed in a URL or submitted to a service.
+const Stock=(()=>{
+ const catalog=[["供应室",[["百能抗菌洗手液","瓶"],["新华牌134压力蒸汽灭菌化学指示卡","盒"],["恩帕克牌灭菌指示包装袋","包","150×200 mm"],["恩帕克牌灭菌指示包装袋","包","100×200 mm"],["恩帕克牌灭菌指示包装袋","卷","75 mm"],["恩帕克牌灭菌指示包装袋","包","200×200 mm"],["藻酸盐印模材料托盘清洗剂","瓶"],["多酶","瓶"],["3M 指示胶带","卷"],["新华牌 BD 试验包","包"],["康威达消毒片","瓶"],["纱布绷带","卷"],["医用除锈剂","瓶"],["新华牌牙科手机清洗润滑剂","瓶","250 ml"]]],["办公",[["擦手纸","包"],["纸巾","包"],["高压消毒记录本","本"],["樱花热敏电脑记录纸","卷","57×30"],["按动中性笔","支"],["医用封口机专用色带","卷","308 色带"],["抽杆透明文件夹","个"],["打印 A4 纸","包"],["热敏标签纸","卷"],["热敏处方纸","卷"]]],["口腔科",[["一次性使用检查手套","盒","PE"],["3% 过氧化氢消毒液","瓶","500 ml"],["聚维酮碘","瓶","500 ml"],["一次性使用无菌注射器","盒","5 ml"],["一次性使用棉签","包","10 cm"],["一次性使用口腔器械盘","箱"],["嘉晨消毒湿巾","包"],["稳健卫生湿巾","包"],["医用橡胶检查手套","箱","S 码"],["医用橡胶检查手套","盒","M 码"],["医用橡胶检查手套","盒","XS 码"],["丁晴橡胶检查手套","盒","S 码"],["医用脱脂棉球","包"],["0.9% 氯化钠注射液","袋","250 ml"],["一次性使用无纺布手术包","箱"],["医用外科口罩","盒"],["免洗手消毒液","瓶"],["吸收性明胶海绵","盒"],["0.9% 氯化钠注射液","支","10 ml"],["硝酸甘油片","瓶","0.5 mg，100 片"],["地塞米松磷酸钠注射液","支","1 ml，5 mg"],["50% 葡萄糖注射液","支","20 ml，10 g"],["一次性使用吸引连接管","根"],["一次性使用冲洗管","根"],["盐酸利多卡因注射液","支","5 ml，0.1 g"],["一次性使用灭菌橡胶外科手套","双","6.5 号"],["盐酸肾上腺素注射液","盒","1 ml，10 支/盒"],["一次性使用灭菌橡胶外科手套","双","7.5 号"],["灭菌医用纱布块","包","5×7"],["牙科石膏","袋"],["一次性隔离衣","件"],["藻酸盐印模材料","袋"],["75% 酒精","瓶"]]]],units=['个','箱','盒','包','袋','瓶','支','卷','本','件','根','双','套','片','张','块','条','桶','台','副','只','罐','板','打','筒','捆'];
+ const entryKey='qb_stock_v1',initial=()=>catalog.map(([title,rows],cat)=>({title,rows:rows.map(([name,u,spec=''],j)=>({id:cat+'-'+j,name,u,spec,q:'',ok:false}))}));
+ let st={groups:initial(),archive:[]},cat=0,pending=false,query='',err=false;
+ try{let x=JSON.parse(localStorage.getItem(entryKey));if(x&&Array.isArray(x.groups)&&x.groups.length===3&&Array.isArray(x.archive))st=x}catch{}
+ const all=()=>st.groups.flatMap(g=>g.rows),title=r=>[r.name,r.spec].filter(Boolean).join(' ');
+ const valid=r=>/^(0|[1-9]\d{0,5})$/.test(r.q);
+ const selected=r=>valid(r)&&r.ok;
+ const filled=r=>r.q!=='';
+ function saveStock(){
+  try{localStorage.setItem(entryKey,JSON.stringify(st));err=false}catch{err=true;toast('当前浏览器无法保存，请及时复制清单。')}
+ }
+ function tally(){
+  const rows=all(),done=rows.filter(selected).length,todo=rows.filter(r=>filled(r)&&!selected(r)).length;
+  $('stockTally').textContent='已核对 '+done+' 项'+(todo?' · 待核对 '+todo+' 项':'');
+  $('stockPending').textContent=err?'未能自动保存':'只生成已勾选项';
+  $('stockFilter').setAttribute('aria-pressed',String(pending));
+  $('stockFilter').textContent=pending?'显示全部':'待核对'+(todo?' '+todo:'');
+  $('stockCats').innerHTML=st.groups.map((g,i)=>'<button data-cat="'+i+'" aria-pressed="'+(!pending&&!query&&i===cat)+'" class="'+(!pending&&!query&&i===cat?'active ':'')+(g.rows.every(selected)?'done':'')+'"><b>'+esc(g.title)+'</b><small>'+g.rows.filter(selected).length+'/'+g.rows.length+'</small></button>').join('');
+ }
+ function drawRow(r,group){
+  return '<div class="stockRow '+(selected(r)?'done':filled(r)?'filled':'')+'" data-id="'+r.id+'"><button class="stockName" title="修改品名或规格" type="button">'+esc(r.name)+(r.spec||group?'<small>'+esc([r.spec,group].filter(Boolean).join(' · '))+'</small>':'')+'</button><input inputmode="numeric" type="text" pattern="[0-9]*" autocomplete="off" placeholder="—" value="'+esc(r.q)+'" aria-label="'+esc(title(r))+' 数量"><select aria-label="'+esc(title(r))+' 单位">'+units.map(u=>'<option'+(u===r.u?' selected':'')+'>'+u+'</option>').join('')+'</select><label class="stockTick"><input type="checkbox" aria-label="已核对 '+esc(title(r))+'" '+(selected(r)?'checked':'')+'></label></div>'
+ }
+ const norm=x=>x.normalize('NFKC').toLowerCase().replace(/[*x×]/g,'×').replace(/[\s，,。()、]/g,'');
+ function draw(){
+  let html='';
+  st.groups.forEach((g,i)=>{
+   if(!query&&!pending&&i!==cat)return;
+   for(let r of g.rows){
+    if(pending&&(!filled(r)||selected(r)))continue;
+    let keys=title(r)+(r.name.includes('过氧化氢')?' 双氧水':'')+(r.name.includes('丁晴')?' 丁腈橡胶检查手套':'')+(r.name.includes('医用橡胶检查手套')?' 医用检查手套'+r.spec:'');
+    if(query&&!norm(keys).includes(norm(query)))continue;
+    html+=drawRow(r,query||pending?g.title:'')
+   }
+  });
+  $('stockRows').innerHTML=html||'<div class="stockEmpty">'+(query?'没有找到匹配的耗材':pending?'已填数量的项目都核对好了':'本类没有耗材')+'</div>';
+  $('stockAdd').hidden=!!query||pending;
+  $('stockAdd').textContent='＋ 添加'+st.groups[cat].title+'耗材';tally()
+ }
+ function resetFilter(){query='';$('stockSearch').value='';pending=false}
+ $('stockCats').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;cat=+b.dataset.cat;resetFilter();draw()};
+ $('stockSearch').oninput=e=>{query=e.target.value.trim();pending=false;draw()};
+ $('stockFilter').onclick=()=>{let before=pending;resetFilter();pending=!before;draw()};
+ const rowOf=el=>all().find(x=>x.id===el.dataset.id);
+ function updateRow(el,r){
+  el.classList.toggle('done',selected(r));el.classList.toggle('filled',filled(r)&&!selected(r));
+  el.querySelector('[type=checkbox]').checked=selected(r);saveStock();tally()
+ }
+ function changeValue(el,r,prop,v){
+  if(r[prop]!==v){if(r.ok)toast('已修改，请重新打勾');r[prop]=v;r.ok=false;updateRow(el,r)}
+ }
+ $('stockRows').oninput=e=>{
+  let inp=e.target;if(inp.type!=='text'||e.isComposing)return;
+  let el=inp.closest('[data-id]'),r=rowOf(el),v=inp.value.normalize('NFKC').trim();
+  if(v!==''&&!/^\d{1,6}$/.test(v)){inp.value=r.q;toast('数量请填 0 到 999999 的整数');return}
+  inp.value=v===''?'':String(Number(v));changeValue(el,r,'q',inp.value)
+ };
+ $('stockRows').onchange=e=>{
+  let inp=e.target,el=inp.closest('[data-id]');if(!el)return;
+  let r=rowOf(el);
+  if(inp.tagName==='SELECT')changeValue(el,r,'u',inp.value);
+  if(inp.type==='checkbox'){
+   if(inp.checked&&!valid(r)){inp.checked=false;toast('请先填写数量，可以填 0');el.querySelector('[type=text]').focus();return}
+   r.ok=inp.checked;updateRow(el,r);if(pending&&r.ok)draw()
+  }
+ };
+ function editName(r){
+  open(r?'修改耗材':'添加'+st.groups[cat].title+'耗材',field('品名',r?.name||'','stockName','maxlength="50"')+field('规格',r?.spec||'','stockSpec','maxlength="32" placeholder="选填，如 S 码"')+'<label class="field"><span>单位</span><select id="stockUnit">'+units.map(u=>'<option'+(u===r?.u?' selected':'')+'>'+u+'</option>').join('')+'</select></label><small id="stockErr">品名和规格仅保存在此浏览器。</small>'+actions('保存',r?.custom?'<button id="removeItem" class="red">删除此项</button>':''));
+  if($('removeItem'))$('removeItem').onclick=()=>{if(!confirm('删除这条自定义耗材？'))return;for(let g of st.groups)g.rows=g.rows.filter(t=>t!==r);saveStock();draw();close()};
+  $('confirm').onclick=()=>{
+   let n=$('stockName').value.trim(),sp=$('stockSpec').value.trim(),u=$('stockUnit').value;
+   if(!n){$('stockErr').textContent='请填写品名';$('stockName').focus();return}
+   let g=r?st.groups.find(g=>g.rows.includes(r)):st.groups[cat];
+   if(g.rows.some(t=>t!==r&&norm(title(t))===norm(n+sp))){$('stockErr').textContent='同一类别已有此规格';return}
+   if(!r)g.rows.push({id:'x'+Date.now().toString(36),name:n,spec:sp,u,q:'',ok:false,custom:true});
+   else if(r.name!==n||r.spec!==sp||r.u!==u)Object.assign(r,{name:n,spec:sp,u,ok:false});
+   saveStock();draw();close()
+  }
+ }
+ $('stockAdd').onclick=()=>editName();
+ $('stockRows').onclick=e=>{let btn=e.target.closest('button.stockName');if(btn)editName(rowOf(btn.closest('[data-id]')))};
+ $('stockNew').onclick=()=>{
+  if(all().some(filled)&&!confirm('开始新清单会清空当前数量和勾选，保留品名与单位。已生成的清单可在历史中查看。'))return;
+  for(let r of all()){r.q='';r.ok=false}cat=0;resetFilter();saveStock();draw();toast('新清单已准备好')
+ };
+ function collect(){
+  return st.groups.map(g=>({title:g.title,items:g.rows.filter(selected).map(r=>({label:title(r),quantity:r.q+r.u}))})).filter(g=>g.items.length)
+ }
+ function asText(gs){return gs.map(g=>g.title+'\n'+g.items.map(r=>r.label+' × '+r.quantity).join('\n')).join('\n\n')}
+ const count=d=>d.groups.reduce((n,g)=>n+g.items.length,0);
+ function poster(d){
+  const c=document.createElement('canvas'),ctx=c.getContext('2d'),font='"PingFang SC","Microsoft YaHei",sans-serif';
+  const rows=[],W=990;
+  ctx.font='32px '+font;
+  for(let g of d.groups){
+   rows.push({name:g.title,h:86});
+   for(let row of g.items){
+    let lines=[''];for(let ch of row.label){
+     let idx=lines.length-1;if(ctx.measureText(lines[idx]+ch).width>690)lines.push(ch);else lines[idx]+=ch
+    }
+    rows.push({lines,n:row.quantity,h:Math.max(66,lines.length*42+20)})
+   }
+  }
+  let H=166+rows.reduce((n,r)=>n+r.h,0)+50,scale=Math.min(1,6750/H);
+  c.width=Math.ceil(W*scale);c.height=Math.ceil(H*scale);ctx.scale(scale,scale);ctx.fillStyle='white';ctx.fillRect(0,0,W,H);
+  function print(s,x,y,sz,ink,bold=false,right=false,w=900){
+   ctx.textAlign=right?'right':'left';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.font=(bold?'bold ':'')+sz+'px '+font;ctx.fillText(s,x,y,w)
+  }
+  print('耗材清单',52,82,48,'#162643',true);print(d.date+'  ·  已核对 '+count(d)+' 项',W-52,85,27,'#60718e',false,true);
+  let y=145;
+  for(let r of rows){
+   if(r.name){ctx.fillStyle='#eef3ff';ctx.fillRect(40,y+10,W-80,r.h-20);print(r.name,60,y+r.h/2,34,'#2654c6',true)}
+   else {r.lines.forEach((s,i)=>print(s,60,y+r.h/2+(i-(r.lines.length-1)/2)*42,32,'#1c2941'));print('× '+r.n,W-60,y+r.h/2,32,'#152947',true,true,181);ctx.fillStyle='#e3e9f2';ctx.fillRect(60,y+r.h-1,W-120,1)}
+   y+=r.h
+  }
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('无法生成图片')),'image/png'))
+ }
+ function result(d){
+  const txt=asText(d.groups);
+  open('耗材清单','<small>'+esc(d.date)+' · 已核对 '+count(d)+' 项</small><pre id="stockResult">'+esc(txt)+'</pre><div class="stockActions"><button id="stockCopy">复制文字</button><button id="stockPic" class="primary">保存图片</button></div>');
+  $('stockCopy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(txt);$('stockCopy').textContent='已复制'}
+   catch{let el=document.createElement('textarea');el.value=txt;el.id='stockResultCopy';el.rows=8;$('stockResult')?.replaceWith(el);if(!el.isConnected)el=$('stockResultCopy');el.focus();el.select();$('stockCopy').textContent=document.execCommand('copy')?'已复制':'长按复制'}
+  };
+  $('stockPic').onclick=async()=>{
+   try{let blob=await poster(d),file='耗材清单_'+d.date+'.png',f=canSend(blob,file);previewURL=URL.createObjectURL(blob);
+    open('保存清单','<div style="max-height:55vh;overflow:auto"><img alt="耗材清单预览" src="'+previewURL+'" style="display:block;width:100%"></div><small>长按图片可以保存到照片。</small>'+actions('下载图片',f?'<button id="shareNow">保存或分享</button>':''));
+    $('confirm').onclick=()=>Output.download(blob,file);if(f)shareAction(f)
+   }catch{if($('stockPic'))$('stockPic').textContent='保存失败，请重试'}
+  }
+ }
+ function finish(){
+  const groups=collect();
+  if(!groups.length){toast('请先填数量，并勾选要列入的耗材');return}
+  let d={groups,date:Rota.iso(new Date()),time:Date.now()};
+  if(st.archive[0]?.date!==d.date||asText(st.archive[0].groups)!==asText(groups))st.archive=[d,...st.archive].slice(0,30);
+  saveStock();result(d)
+ }
+ $('stockFinish').onclick=()=>{
+  const n=all().filter(r=>filled(r)&&!selected(r)).length;
+  if(!n)return finish();
+  open('还有 '+n+' 项未核对','<p>这几项已填数量，还没打勾。生成的清单只包含已勾选项。</p><div class="stockActions">'+(all().some(selected)?'<button id="justDone">只生成已核对项</button>':'')+'<button id="findPending" class="primary">去核对</button></div>');
+  $('findPending').onclick=()=>{close();resetFilter();pending=true;draw();scrollHome()};
+  if($('justDone'))$('justDone').onclick=finish
+ };
+ $('stockHistory').onclick=function showHistory(){
+  open('清单记录',st.archive.length?st.archive.map((d,i)=>'<div class="historyRow"><button class="text" data-history="'+i+'"><b>'+esc(d.date)+' · '+new Date(d.time).toTimeString().slice(0,5)+' · '+count(d)+' 项</b><small>'+esc(d.groups.map(g=>g.title).join('、'))+'</small></button><button class="icon red" data-forget="'+i+'" aria-label="删除清单">'+icon('trash')+'</button></div>').join(''):'<p>生成清单后，可在这里查看最近 30 份。</p>');
+  body.querySelectorAll('[data-history]').forEach(b=>b.onclick=()=>result(st.archive[+b.dataset.history]));
+  body.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{if(confirm('删除这条清单记录？')){st.archive.splice(+b.dataset.forget,1);saveStock();showHistory()}})
+ };
+ const oldHelp=$('help').onclick;
+ $('help').onclick=()=>{if($('stock').hidden)return oldHelp();
+  open('耗材核对','<p>切换分类或搜索品名。输入数量，确认单位后打勾。改变内容后要重新打勾。未填的项目可以留空。</p><p>点名称可以改品名或规格。单位可按实际包装修改。生成时只列已勾选项，可复制文字或保存图片。</p><p>“新建清单”清空本次数量与勾选。当前草稿和最近 30 份清单仅保存在本浏览器。</p>')
+ };
+ function switchPage(stock,remember=false){
+  if(busy){toast('请等排班识别完成');return}
+  document.body.classList.toggle('stockActive',stock);$('stock').hidden=!stock;$('planner').hidden=stock;
+  $('stockHistory').hidden=!stock;$('history').hidden=stock;
+  for(let [id,on] of [['toStock',stock],['toRota',!stock]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}
+  $('local').textContent=stock?'仅保存在本机':'本机识别，图片不上传';
+  document.title=stock?'耗材清单 · 轻班表':'轻班表 · 我的每周排班';
+  if(stock)draw();else grow();
+  if(remember){
+   let u=new URL(location.href),params=new URLSearchParams(u.hash.slice(1));params.set('tab',stock?'stock':'week');u.hash=params.toString();
+   try{history.replaceState(null,'',u.href)}catch{}
+   window.scrollTo(0,0)
+  }
+ }
+ $('toStock').onclick=()=>switchPage(true,true);$('toRota').onclick=()=>switchPage(false,true);
+ function route(){let hash=new URLSearchParams(location.hash.slice(1));switchPage(hash.has('tab')?hash.get('tab')==='stock':location.pathname.endsWith('checklist.html'))}
+ window.addEventListener('hashchange',route);
+ route();
+ return {collect,poster,asText}
+})();
+
 render();
 if('serviceWorker' in navigator){
  const note=$('cacheState'), bar=$('network'), info=$('info'),again=$('retry');
