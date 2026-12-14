@@ -1,4 +1,4 @@
-const version='kitty-mobile-8759db02e4fc';
+const version='kitty-mobile-f86ebdf0e04c';
 const pageUrl=new URL('./',self.location).href,base=new URL('../',self.location).href, sizes={"engine.wasm": 11246032, "rec.bin": 10857958, "det.bin": 4745517, "engine.mjs": 24618};
 const rootNames=new Set([pageUrl]);
 const work=new Map();
@@ -70,7 +70,7 @@ self.addEventListener('fetch',e=>{
  if(Object.prototype.hasOwnProperty.call(sizes,key)){
   e.respondWith(asset(key).catch(()=>new Response('Offline',{status:503})));return
  }
- if(e.request.mode==='navigate'&&(u.pathname===new URL(pageUrl).pathname||u.pathname===new URL('index.html',pageUrl).pathname))key='kitty/';
+ if(e.request.mode==='navigate'&&(u.pathname===new URL(pageUrl).pathname||u.pathname===new URL('index.html',pageUrl).pathname||u.pathname===new URL('team.html',pageUrl).pathname))key='kitty/';
  const url=base+key;
  if(rootNames.has(url))e.respondWith((async()=>{
   const c=await caches.open(version);

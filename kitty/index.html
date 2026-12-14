@@ -533,6 +533,53 @@ button.primary:hover,button.primary:active,button.primary:focus{color:#fff}
 .pickerBtns button{min-height:47px;font-size:16px;border-radius:15px}
 @media(max-height:590px){.pickerWheel{height:132px;padding:44px 0}.qtySheet .sectiontitle{margin-bottom:2px}.pickLabel{margin:2px 0}}
 @media(max-width:374px){.stockQty .pickedUnit{gap:2px;font-size:14px}.stockQty .pickedUnit svg{width:10px}.stockQty .pickedNum.hasNumber.long{font-size:12px}}
+#teamPick{display:grid;gap:9px}
+#dayChoice{background:#fff0f4;color:#bc284b;border-radius:12px;padding:10px;text-align:center;font-size:16px;font-weight:700}
+.pickLine{display:grid;grid-template-columns:3.25em repeat(5,minmax(0,1fr));align-items:center;gap:5px;font-size:14px;color:var(--tone)}
+.pickLine button,.fiveNames button{border:1px solid #f3dae0;background:#fff;color:#563540;font-size:16px;min-width:0;min-height:44px;padding:0;border-radius:12px}
+.pickLine button[aria-pressed=true]{background:var(--light);border:2px solid var(--tone);color:var(--tone);font-weight:bold}
+.pickLine.kind3{color:#a04b0d}.kind3 button[aria-pressed=true],.halfFlag{color:#984309!important;background:#fff0d9!important;border-color:#efab52!important}
+#morePick summary,.reviewDetails summary{padding:10px 1px;color:#a63450}
+#morePick .pickLine{margin-bottom:7px}
+#resolveTeam button,#resolveTeam p{font-size:13px;background:#fff5d9;color:#813b0d;width:100%;border:0;padding:9px;margin-bottom:5px}
+.fiveNames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fiveNames button[aria-pressed=true]{background:#df2350;color:white}
+.checkDay{display:grid;grid-template-columns:2.25em 1fr 1fr 2.6fr 1fr;align-items:center;gap:3px;width:100%;font-size:14px;padding:4px 0;margin:3px 0;border:none;background:#fffafa;min-height:44px;white-space:normal}
+.checkDay span{border-radius:6px;min-height:32px;display:grid;align-content:center;gap:3px}
+.checkDay .amber{outline:1px solid #eeac35;background:#fff6e6}
+.checkDay i{padding:2px 0;border-radius:6px;font-style:normal}
+.checkLabel{font-size:12px;color:#96516a;min-height:22px;background:none}
+.day .extra em.halfFlag{font-weight:700}
+.day.halfDay b{color:#934600}
+.day.halfDay{background:#fff6e7;border-color:#fac479}
+@media(max-width:355px){.pickLine{gap:3px;font-size:13px}#modal:has(#teamPick){padding:13px}}
+
+
+.modeTabs#topNav button{padding:3px 0;font-size:14px;gap:3px;min-width:0;white-space:nowrap;position:relative}
+#topNav #toStock svg{width:28px;height:25px}
+#toTasks.hasTodo:after{content:'';position:absolute;right:4px;top:4px;background:#fb4b64;border:1px solid white;border-radius:50%;width:7px;height:7px}
+@media(max-width:370px){#topNav.modeTabs button{font-size:13px}#topNav i{display:none}}
+#taskPane{padding:15px;margin-top:13px}
+#taskPane h2{font-size:21px}
+#taskPane h3{color:#946577;font-size:14px;margin:24px 0 8px}
+#taskInfo{font-size:14px;color:#a54a64;background:#fff0f3;border-radius:12px;padding:12px;margin:10px 0}
+.job{display:flex;align-items:center;gap:10px;border-bottom:1px dashed #f6d5df;padding:13px 2px}
+.job button{padding:0;min-width:0;border:0;background:none}
+.job button.jobTick{border:1.5px solid #ec9fb1;border-radius:50%;width:28px;height:28px;min-height:28px;flex-shrink:0;position:relative}
+.jobTick:before{content:'';position:absolute;inset:-7px}
+.finished button.jobTick{background:#e83157;color:white}
+.job button.jobBody{flex:1;display:block;text-align:left;color:#512939;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.jobBody small{display:block;margin-top:5px;color:#936478;font-size:13px}
+.jobBody .late{color:#cb2547}
+.finished b{color:#997d83;text-decoration:line-through}
+.job button.jobCal{font-size:13px;color:#cd2244;padding:6px}
+#taskEmpty{display:flex;flex-direction:column;width:100%;padding:24px;border:0;background:white;color:#91445b}
+#taskEmpty svg{width:100px;height:79px}
+.jobExport{display:block;border-radius:15px;text-align:center;padding:13px;background:#df2350;color:white;text-decoration:none;margin-top:15px}
+#jobDate,#jobTime,#jobText{font-size:16px;min-width:0;width:100%;box-sizing:border-box}
+#taskPane>small{display:block;margin:18px 0 0;line-height:1.6}
+.taskActive main>footer{display:none!important}#table .cell .tag{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
 <defs><symbol id="cat-0" viewBox="0 0 42 42">
@@ -639,7 +686,7 @@ button.primary:hover,button.primary:active,button.primary:focus{color:#fff}
  </g><use href="#miniPaw" transform="translate(4 0)"/>
 </symbol>
 </defs></svg>
-<header><div class="wrap nav"><div class="brand"><svg class="hkbow" viewBox="0 0 53 38" aria-hidden="true"><use href="#hkRibbon"/></svg>轻班表</div><div class="right"><span id="privacy"><i data-i="shield"></i><span id="local">本机识别，图片不上传</span></span><button hidden id="stockHistory" class="text"><i data-i="clock"></i>清单记录</button><button id="history" class="text"><i data-i="clock"></i>历史班表</button><button id="help" class="icon" aria-label="使用帮助"><i data-i="help"></i></button></div><nav class="modeTabs" aria-label="切换功能"><button id="toRota"><i data-i="calendar"></i>我的班表</button><button id="toStock"><svg class="berryKitty" width="198" height="128" viewBox="0 -5 198 133" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<header><div class="wrap nav"><div class="brand"><svg class="hkbow" viewBox="0 0 53 38" aria-hidden="true"><use href="#hkRibbon"/></svg>轻班表</div><div class="right"><span id="privacy"><i data-i="shield"></i><span id="local">本机识别，图片不上传</span></span><button hidden id="stockHistory" class="text"><i data-i="clock"></i>清单记录</button><button id="history" class="text"><i data-i="clock"></i>历史班表</button><button id="help" class="icon" aria-label="使用帮助"><i data-i="help"></i></button></div><nav id="topNav" class="modeTabs" aria-label="切换功能"><button id="toRota"><i data-i="calendar"></i>我的班表</button><button id="toStock"><svg class="berryKitty" width="198" height="128" viewBox="0 -5 198 133" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
  <g stroke="#64373d" stroke-width="1.8">
   <path d="M18 51L20 44L22 51L28 54L22 56L20 63L18 56L12 54Z" fill="#ffdf72" stroke="#b77339"/>
@@ -675,8 +722,8 @@ button.primary:hover,button.primary:active,button.primary:focus{color:#fff}
   </g>
   <ellipse cx="63" cy="108" rx="15" ry="15" fill="white"/><ellipse cx="139" cy="108" rx="15" ry="15" fill="white"/>
  </g>
- </g></svg>耗材清单</button></nav></div></header>
-<main class="wrap"><div id="planner">
+ </g></svg>耗材清单</button><button id="toTasks"><i data-i="clock"></i>工作提醒</button></nav></div></header>
+<main class="wrap"><section class="panel" id="taskPane" hidden><div class="sectiontitle"><h2><svg class="hkbow" viewBox="0 0 53 38"><use href="#hkRibbon"/></svg>工作提醒</h2><button class="primary" id="addTask">＋ 新建</button></div><div id="taskInfo"></div><div id="taskList"></div><small>仅保存在本机。网页关闭后如需提醒，请点「日历」并在手机日历中添加。</small></section><div id="planner">
 <div class="mobilebar"><button class="primary" id="addMobile"><i data-i="scan"></i>选截图</button><button id="quickPhoto"><i data-i="camera"></i>拍照</button><button id="quickText"><i data-i="text"></i>粘贴文字</button></div>
 <div id="network" hidden><span id="info" role="status"></span><button class="text link" id="retry" hidden>重试</button></div><section class="panel personal">
 <div class="topline"><div class="heroDesign" aria-hidden="true"><svg class="swirl" viewBox="0 0 344 122" aria-hidden="true">
@@ -991,7 +1038,7 @@ function byName(lines,roster){
   let i=m.index+m[0].length-1;
   if(!row.uncertain.includes(i))occur.set(m[1],(occur.get(m[1])||0)+1)
  }
- for(let [name,v] of occur)if(v>=2)known.add(name);
+ if(!Team.active)for(let [name,v] of occur)if(v>=2)known.add(name);
  const seen=new Map();
  for(const r of lines){
   if(!/[周同休]/.test(r.text))continue;
@@ -999,7 +1046,7 @@ function byName(lines,roster){
    if(!r.uncertain.includes(m.index+m[0].length-1))seen.set(m[1],(seen.get(m[1])||0)+1)
   }
  }
- for(let [name,n] of seen)if(n>=2&&!/[周同晚休早班注]/.test(name))known.add(name);
+ if(!Team.active)for(let [name,n] of seen)if(n>=2&&!/[周同晚休早班注]/.test(name))known.add(name);
  for(let row of lines){
   let arr=[...row.text];row.suspects=[];
   for(let i of row.uncertain){
@@ -1076,6 +1123,65 @@ return {read,scan,bubbles}
 </script>
 <script>
 /* 将微信按班次叙述的周班表转成按天的原始单元格。保留半天、活动和备注。 */
+// The five-member template is supplied in a URL fragment, never in the HTTP request.
+const Team=(()=>{
+ const query=new URLSearchParams(location.hash.slice(1)),key='kitty_team_5';
+ const valid=v=>/^[\u3400-\u9fff]{5}$/.test(v||'')&&new Set(v).size===5;
+ let raw=query.get('team');
+ try{if(valid(raw))localStorage.setItem(key,raw);else raw=localStorage.getItem(key)}catch{}
+ const names=valid(raw)?[...raw]:[],active=names.length===5;
+ const prefix=/^(上午休息?|下午休息?|休上午|休下午|上午|下午|休息半天|休半天?|半天休息?|半日休|半天|半日|半休|半|0\.5天?|全天休息?|休全天|全天|全休|全|休息|调休|休|培训|学习|爬山|出差)/;
+ function cell(value,k){
+  const items=[],unknown=[],seen=new Set();
+  function emit(group,mark){
+   let sign=/上午/.test(mark)?'上午':/下午/.test(mark)?'下午':/半|0\.5/.test(mark)?'半':/培训|学习|爬山|出差/.test(mark)?mark:'';
+   let kind=k!==2?'shift':/半|上午|下午/.test(sign)?'half':sign?'event':'full';
+   for(let name of group){
+    let text=name+sign;
+    if(seen.has(text))continue;
+    seen.add(text);items.push({name,suffix:sign,kind,text});
+   }
+  }
+  for(let part of value.normalize('NFKC').replace(/[\s()（）【】]/g,'').replace(/半夭|半大/g,'半天').split(/[,，/／、；;和及+&]+/)){
+   if(!part||/^(无|空|—|-|无人)$/.test(part))continue;
+   let rest=part;
+   while(rest){
+    let front=k===2?rest.match(prefix)?.[0]||'':'';
+    rest=rest.slice(front.length);
+    let group=[];
+    while(names.includes(rest[0])){group.push(rest[0]);rest=rest.slice(1)}
+    let back=k===2?rest.match(prefix)?.[0]||'':'';
+    rest=rest.slice(back.length);
+    if(!group.length||rest&&!names.includes(rest[0])||front&&back&&front!==back){unknown.push(part);break}
+    emit(group,back||front)
+   }
+  }
+  let slots=new Map(),conflicts=[];
+  for(const x of items)if(k===2&&x.kind!=='event'){
+    if(slots.has(x.name))conflicts.push(x.name);
+    slots.set(x.name,x.kind)
+  }
+  const parts=items.map(o=>o.text);
+  if(unknown.length)parts.push('待核');
+  return {items,unknown,conflicts,parts,text:parts.join('/')}
+ }
+ function rowInfo(item){
+  if(!active)return item;
+  let risk=new Set(item.risk||[]),unclear=new Set(item.unclear||[]);
+  item.rows=item.rows.map((r,i)=>r.map((s,k)=>{
+   const c=cell(s,k);
+   if(c.unknown.length||c.conflicts.length){risk.add(i+'-'+k);unclear.add(i)}
+   return c.text
+  }));
+  item.risk=[...risk];item.unclear=[...unclear];item.confirmedNames=names.slice();return item
+ }
+ function readable(v,k){
+  if(!active||k!==2)return v;
+  return cell(v,k).parts.map(t=>t.endsWith('半')?t.slice(0,-1)+'休半天':t.endsWith('上午')||t.endsWith('下午')?t+'休':t).join('/')
+ }
+ return {names,active,cell,rowInfo,readable}
+})();
+
 const Rota=(()=>{
 const days=Array.from('一二三四五六日',d=>'周'+d),types=['早班','晚班','休息','随访'];
 const iso=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-');
@@ -1100,13 +1206,16 @@ function parse(raw){
     .replace(/(周[一二三四五六日])[:：]+/g,'$1')
     .replace(/(周[一二三四五六日])\n+(?=[\u3400-\u9fff])/g,'$1')
     .replace(/(周[一二三四五六日])(?=[,，])/g,'$1');
+ if(Team.active){
+  s=s.replace(/(休息半天|休半天|半天休息?|半天|半休|半日休|上午休息?|下午休息?|全休|全天休息?)(?=[:：]*\n*周[一二三四五六日])/g,(h,i)=>i&&/[\u3400-\u9fff]/.test(s[i-1])&&!s.slice(i+h.length).startsWith(':')?h:h.startsWith('上午')?'晨假':h.startsWith('下午')?'午假':h.includes('全')?'整假':'短假')
+ }
  const dayParts=[...s.matchAll(/周([一二三四五六日])(?=[:，,、]*(?:早班?|晚班?|休息?)(?![周,，]))/g)];
  if(dayParts.length>1&&!/(?:早班?|晚班?|休息?)[:：]*周[一二三四五六日]/.test(s)){
    let fields=[[],[],[],[]],after='';
    for(let j=0;j<dayParts.length;j++){
      const h=dayParts[j],data=s.slice(h.index+2,dayParts[j+1]?.index??s.length).split(/(?:备注|注|注意):/);
      if(data.length>1)after=data.slice(1).join('\n');
-     let pieces=[...data[0].matchAll(/早班?|晚班?|休息?|随访(?:排班)?/g)];
+     let pieces=[...data[0].matchAll(/早班?|晚班?|休息?|随访(?:排班)?/g)].filter(m=>!Team.active||m[0][0]!=='休'||!/[半全上下午夜]/.test(data[0][m.index-1]||''));
      pieces.forEach((m,ix)=>{
        let k=m[0].startsWith('早')?0:m[0].startsWith('晚')?1:m[0].startsWith('休')?2:3;
        let name=clean(data[0].slice(m.index+m[0].length,pieces[ix+1]?.index));
@@ -1115,7 +1224,7 @@ function parse(raw){
    }
    s=fields.map((f,k)=>f.length?types[k]+':'+f.join(','):'').filter(Boolean).join('\n')+(after?'\n注:'+after:'')
  }
- const head=/(休\/早班?|早班?|晚班?|休息|休假|休|随访(?:排班|班)?|备注|注意|注)(?:[:：]+|(?=\n*周[一二三四五六日]))/g;
+ const head=/(短假|晨假|午假|整假|休\/早班?|早班?|晚班?|休息|休假|休|随访(?:排班|班)?|备注|注意|注)(?:[:：]+|(?=\n*周[一二三四五六日]))/g;
  let hs=[...s.matchAll(head)].filter(h=>!(/^休/.test(h[1])&&/[^,，、\n:：;；]/.test(s[h.index-1]||'')&&!h[0].includes(':')&&!h[1].includes('早')&&s[h.index-1]!=='班'));
  let start=hs.find(h=>!/注/.test(h[1]));
  if(!start)throw Error('没找到排班内容。请裁到消息正文，或粘贴“早：周一李，周二齐…”格式的文字。');
@@ -1126,7 +1235,8 @@ function parse(raw){
  hs=hs.filter(h=>h.index<limit);
  let lead=s.slice(0,start.index).match(/(?:下周|本周)?排班[:：]?\n?$/);
  item.source=s.slice(start.index-(lead?lead[0].length:0),limit).trim();
- let notes=[],seen=new Set();
+ if(Team.active)item.source=item.source.replace(/短假/g,'半休').replace(/晨假/g,'上午休').replace(/午假/g,'下午休').replace(/整假/g,'全休');
+ let notes=[],seen=new Set(),extras=days.map(()=>[]);
  function addNote(str){
   str=str.trim().replace(/^\s*注(?:意)?[:：]/,'').replace(/\n(?:排班|可按住.*|通话.*)$/g,'').trim();
   if(str)notes.push(str.replace(/([，,、/和做])\n/g,'$1').replace(/([^。！？!?,，\n]{13,})\n(?=.{1,9}(?:\n|$))/g,'$1'))
@@ -1134,18 +1244,19 @@ function parse(raw){
  for(let i=0;i<hs.length;i++){
   let head=hs[i],tag=head[1],body=s.slice(head.index+head[0].length,hs[i+1]?.index??limit).trim();
   if(tag.includes('注')){addNote(body);continue}
-  let k=tag.includes('早')?0:tag.startsWith('晚')?1:tag.startsWith('休')?2:3;
+  let extra=({短假:'半',晨假:'上午',午假:'下午',整假:'全'})[tag];
+  let k=extra?2:tag.includes('早')?0:tag.startsWith('晚')?1:tag.startsWith('休')?2:3;
   if(tag.includes('/'))flags.push('“休/早”暂列为早班，请确认原意。');
-  if(seen.has(k)&&k!==2&&body.includes('周')&&!body.includes('周一')){
+  if(!extra){if(seen.has(k)&&k!==2&&body.includes('周')&&!body.includes('周一')){
    flags.push(types[k]+'有补充段，请核对是否同一周。');
   }else if(seen.has(k)){
    rows.forEach(r=>r[k]='');
    flags.push(types[k]+'出现多段，已按最后一段填写。');
-  }seen.add(k);
+  }seen.add(k)}
   let after=body.search(/\n(?=(?:从?下周|这周|本周|随访|.*?(?:记[得的]|欠[半休]|休养|采样|打电话|培训流程)))/);
   if(after>=0&&body.slice(0,after).includes('周日')){addNote(body.slice(after));body=body.slice(0,after)}
   let dm=[...body.matchAll(/周([一二三四五六日])/g)];
-  if(k===2&&dm[0]?.[1]==='二'&&clean(body.slice(0,dm[0].index))){
+  if(!extra&&k===2&&dm[0]?.[1]==='二'&&clean(body.slice(0,dm[0].index))){
    rows[0][2]=clean(body.slice(0,dm[0].index)).replace(/\n/g,'').replace(/[,、]/g,'/');
    flags.push('首条休息未写星期，已暂放周一，请核对。')
   }
@@ -1163,19 +1274,25 @@ function parse(raw){
    }
    word=clean(word).replace(/\n/g,'').replace(/[,:。;、，]+/g,'/').replace(/\/+/g,'/').replace(/^(?:无|空|-|—)$/,'');
    if((k!==2&&word.length>4)||word.length>16)flags.push(days[d]+types[k]+'内容较长，请检查是否混入备注。');
+   if(extra){
+    for(let t of parts(word))extras[d].push(t+extra);
+    continue
+   }
    if(rows[d][k])flags.push(days[d]+types[k]+'重复，已使用后一次记录。');
    rows[d][k]=word
   }
  }
+ if(Team.active)rows.forEach((r,i)=>{r[2]=[r[2],...extras[i]].filter(Boolean).join('/')});
  item.notes=notes.join('\n');
  if(!seen.has(3)&&/(?:随访|回访)[^\n。]{0,10}晚班/.test(item.source)&&!/随访[^\n。]*(?:不|取消|另)/.test(item.source))item.follow=true;
  if(item.follow)rows.forEach(r=>r[3]=r[1]);
  if(!rows.some(r=>r[2])&&rows.some(r=>r[0]||r[1]))flags.push('没有读到休息名单，请核对正常班。');
  if(!rows.some(r=>r.some(Boolean)))throw Error('找不到带星期的人名，请检查识别原文。');
- return item
+ return Team.rowInfo(item)
 }
 function parts(v){return v.split(/[,，/／、；;\s]+/).filter(Boolean)}
 function tokens(v,known){
+ if(Team.active)return Team.cell(v,2).items;
  let list=[];
  for(let part of parts(v)){
   if(/^(无|空|—|-)$/.test(part))continue;
@@ -1193,7 +1310,12 @@ function analyze(item){
  for(let k of [0,1,3])for(let r of item.rows)parts(r[k]).filter(n=>!['-','—','无'].includes(n)).forEach(n=>known.add(n));
  let people=new Set(),flags=[...item.flags],marks=[];
  let daysData=item.rows.map((row,i)=>{
-  let map=new Map(),byType=row.map((v,k)=>k===2?tokens(v,known):parts(v).map(name=>({name,kind:'shift',suffix:''})).filter(o=>!['无','—','-'].includes(o.name)));
+  let map=new Map(),byType=Team.active?row.map((v,k)=>{
+    let c=Team.cell(v,k);
+    if(c.unknown.length){flags.push(days[i]+types[k]+'有人名待核对。');marks.push(i)}
+    if(c.conflicts.length){flags.push(days[i]+'休息时长有冲突，请核对。');marks.push(i)}
+    return c.items
+  }):row.map((v,k)=>k===2?tokens(v,known):parts(v).map(name=>({name,kind:'shift',suffix:''})).filter(o=>!['无','—','-'].includes(o.name)));
   byType.forEach((p,k)=>p.forEach(o=>{
    people.add(o.name);if(!map.has(o.name))map.set(o.name,[]);
    map.get(o.name).push({...o,k})
@@ -1212,12 +1334,13 @@ function analyze(item){
 }
 function label(o,style){
  let k=o.k;
+ if(Team.active&&k===2&&o.kind==='half')return /上午|下午/.test(o.suffix)?o.suffix+'休':'休半天';
  if(k===2&&o.kind==='event')return o.suffix;
  if(k===2&&o.kind==='half')return /上午|下午/.test(o.suffix)?o.suffix+style.tags[2]:style.tags[2]==='休息'?'休半天':style.tags[2]+'半天';
  return style.tags[k]
 }
 function chat(item){
- return item.date+' 至 '+plus(item.date,6)+' 排班\n'+types.map((t,k)=>item.rows.some(r=>r[k])?t+'：'+item.rows.map((r,i)=>r[k]?days[i]+r[k]:'').filter(Boolean).join('，'):'').filter(Boolean).join('\n')+(item.notes?'\n备注：'+item.notes:'')
+ return item.date+' 至 '+plus(item.date,6)+' 排班\n'+types.map((t,k)=>item.rows.some(r=>r[k])?t+'：'+item.rows.map((r,i)=>r[k]?days[i]+Team.readable(r[k],k):'').filter(Boolean).join('，'):'').filter(Boolean).join('\n')+(item.notes?'\n备注：'+item.notes:'')
 }
 return {days,types,parse,analyze,blank,iso,next,plus,parts,tokens,chat,label}
 })();
@@ -1266,10 +1389,13 @@ function personal(a,who,st){
  return a.rows.map((r,i)=>{
   let all=(meta.daysData[i].get(who)||[]),result=all.filter(o=>o.k!==3);
   if(!result.some(o=>o.k<2||o.k===2&&o.kind!=='event')){
-   if(!result.length)result.push({k:r[0]&&r[1]&&!(a.unclear||[]).includes(i)?4:5})
+   if(!result.length)result.push({k:r[0]&&r[1]&&!r.some(t=>t.includes('待核'))&&!(a.unclear||[]).includes(i)?4:5})
   }
   result.push(...all.filter(o=>o.k===3));
   let d=Rota.plus(a.date,i),has=k=>all.some(o=>o.k===k);
+  if(Team.active){
+    result.sort((x,y)=>(x.kind==='event'?1:0)-(y.kind==='event'?1:0));
+  }
   let warn=!!(has(0)&&has(1)||(has(0)||has(1)||has(3))&&all.some(o=>o.k===2&&o.kind==='full'));
   return {d,day:Rota.days[i],date:d.slice(5).replace('-','/'),warn,items:result.map(o=>({k:o.k,kind:o.kind,text:Rota.label(o,st)}))}
  })
@@ -1300,13 +1426,13 @@ async function poster(a,person,st,isDemo=false,caption=''){
  ctx.fillStyle='#ffb9c736';
  for(let p=0;p<c.height;p+=56){ctx.fillRect(p,0,28,c.height);ctx.fillRect(0,p,c.width,28)}
  box(40,40,1000,1380,42,'white');
- if(person===(new URLSearchParams(location.hash.slice(1)).get('p')||'云')){
+ if(person===(Team.names[0]||new URLSearchParams(location.hash.slice(1)).get('p')||'云')){
   let face=document.getElementById('yuanFace');
   if(face){try{await face.decode();ctx.drawImage(face,67,64,192,192)}catch{}}
  }
- txt(person+'的班表',person===(new URLSearchParams(location.hash.slice(1)).get('p')||'云')?278:92,130,60,'#512939',true,450);
+ txt(person+'的班表',person===(Team.names[0]||new URLSearchParams(location.hash.slice(1)).get('p')||'云')?278:92,130,60,'#512939',true,450);
  txt(isDemo?'轻班表  ·  示例':'轻班表',984,130,32,'#d4264b',true,260,'right');
- txt(caption||period(a),person===(new URLSearchParams(location.hash.slice(1)).get('p')||'云')?278:92,207,36,'#875766',false,680);
+ txt(caption||period(a),person===(Team.names[0]||new URLSearchParams(location.hash.slice(1)).get('p')||'云')?278:92,207,36,'#875766',false,680);
  for(let i=0;i<7;i++){
   let r=list[i],y=275+145*i,k=r.items[0].k,[,tone,light]=pal(k,st);
   box(80,y,920,127,24,st.mode==='text'?'#f6f8fc':light);
@@ -1340,7 +1466,7 @@ function personalSheet(a,who,st,title,caption=''){
 function teamSheet(a,st,title,caption=''){
  let meta=Rota.analyze(a);
  let data=[[['全员班表     '+(caption||period(a)),1]],[['星期',2],['日期',2],...Rota.types.map((t,k)=>[prefix(k,st)+st.tags[k],4+k])]];
- a.rows.forEach((r,i)=>data.push([[Rota.days[i],meta.marks.includes(i)?10:3],[caption?'':Rota.plus(a.date,i),3],...r.map((s,k)=>[s,s?4+k:3])]));
+ a.rows.forEach((r,i)=>data.push([[Rota.days[i],meta.marks.includes(i)?10:3],[caption?'':Rota.plus(a.date,i),3],...r.map((s,k)=>[Team.readable(s,k),s?4+k:3])]));
  if(a.notes)data.push([['备注    '+a.notes,11]]);
  if(meta.flags.length)data.push([['核对    '+meta.flags.join('  '),10]]);
  if(caption)data.filter(r=>r.length>1).forEach(r=>r.splice(1,1));
@@ -1377,14 +1503,23 @@ return {download,poster,personalSheet,teamSheet,book}
 (()=>{
 document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
 const preset=new URLSearchParams(location.hash.slice(1)).get('p')||'';
-const homePerson=/^[\u3400-\u9fff]{1,4}$/.test(preset)?preset:'云';
+const homePerson=Team.active?Team.names[0]:/^[\u3400-\u9fff]{1,4}$/.test(preset)?preset:'云';
 const key='kitty_preview_1',modal=$('modal'),body=$('modalBody'),clone=o=>JSON.parse(JSON.stringify(o));
 let db={items:[],active:'',who:homePerson,style:defaults()},a,undo=[],busy=false,toastId,tab='img',previewURL;
 try{let s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.items)&&s.style)db=s}catch{}
-function sample(){return Rota.parse('下周排班：\n早：周一云，周二林，周三唐，周四安，周五方，周六云，周日林\n晚：周一方，周二安，周三云，周四林，周五唐，周六方，周日云\n休：周一安，周二云，周三林，周四方/唐，周五云，周六林，周日安'.replaceAll('云',homePerson))}
+function sample(){
+ if(Team.active){
+  const t='下周排班：\n早：周一A，周二B，周三C，周四D，周五E，周六A，周日B\n晚：周一E，周二D，周三A，周四B，周五C，周六E，周日A\n休：周一D，周二A半/E全，周三B，周四E/C半，周五A，周六B，周日D半';
+  return Rota.parse(t.replace(/[ABCDE]/g,m=>Team.names[m.charCodeAt(0)-65]))
+ }
+ return Rota.parse('下周排班：\n早：周一云，周二林，周三唐，周四安，周五方，周六云，周日林\n晚：周一方，周二安，周三云，周四林，周五唐，周六方，周日云\n休：周一安，周二云，周三林，周四方/唐，周五云，周六林，周日安'.replaceAll('云',homePerson))}
 function demo(){return {...sample(),demo:true}}
-if(homePerson!=='云'){db.who=homePerson;persist()}
-a=clone(db.items.find(t=>t.id===db.active)||demo());
+if(Team.active){
+ $('raw').placeholder='粘贴微信群里的排班消息\n\n'+sample().source.split('\n').slice(1).map(t=>t.split(',').slice(0,2).join('，')+'…').join('\n');
+ $('staff').textContent='查看五人名单'
+}
+if(Team.active||homePerson!=='云'){db.who=homePerson;persist()}
+a=Team.rowInfo(clone(db.items.find(t=>t.id===db.active)||demo()));
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3300)}
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(db));return true}
@@ -1404,7 +1539,7 @@ function close(){modal.close()}
 $('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
 modal.onclose=()=>{if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}};
 const actions=(label='保存',before='')=>'<div class="rowBtns">'+before+'<button id="confirm" class="primary">'+label+'</button></div>';
-function scrollHome(){window.scrollTo({top:0,behavior:'smooth'})}
+function scrollHome(){requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))}
 function field(title,value,id,extra=''){return '<label class="field"><span>'+esc(title)+'</span><input id="'+id+'" value="'+esc(value)+'" '+extra+'></label>'}
 function grow(){let el=$('notes');el.style.height='auto';el.style.height=Math.min(180,el.scrollHeight+2)+'px'}
 function render(){
@@ -1416,8 +1551,8 @@ function render(){
  $('date').innerHTML=(wk?'<span class="weekchip">'+wk+'</span>':icon('calendar')) +'<span class="fullDate">'+period(a)+'</span><span class="briefDate">'+a.date.slice(5).replace('-','/')+' – '+Rota.plus(a.date,6).slice(5).replace('-','/')+'</span>';
  $('date').setAttribute('aria-label',(wk?wk+' ':'')+period(a));$('date').title=period(a);
  $('cards').innerHTML=list.map((d,i)=>{
-  let {k,text}=d.items[0],more=d.items.slice(1);
-  return '<button class="day '+(d.warn?'warn ':'')+(more.length?'multiple ':'')+(st.mode==='text'?'flat':st.mode==='mark'?'mark':'art')+'" data-day="'+i+'" style="'+css(k,st)+'" title="编辑'+d.day+'"><span class="dayhead">'+d.day+'<span>'+d.date+'</span></span><span class="bigico">'+(st.mode==='icon'?drawing(k,st):st.mode==='mark'?marks[k]:esc(text.slice(0,1)))+'</span><b>'+esc(text)+'</b>'+(more.length?'<span class="extra">'+more.map(x=>'<em style="'+css(x.k,st)+'">'+esc(x.text)+'</em>').join('')+'</span>':'')+'</button>'
+  let {k,text,kind}=d.items[0],more=d.items.slice(1);
+  return '<button class="day '+(kind==='half'?'halfDay ':'')+(d.warn?'warn ':'')+(more.length?'multiple ':'')+(st.mode==='text'?'flat':st.mode==='mark'?'mark':'art')+'" data-day="'+i+'" style="'+css(k,st)+'" title="编辑'+d.day+'"><span class="dayhead">'+d.day+'<span>'+d.date+'</span></span><span class="bigico">'+(st.mode==='icon'?drawing(k,st):st.mode==='mark'?marks[k]:esc(text.slice(0,1)))+'</span><b>'+esc(text)+'</b>'+(more.length?'<span class="extra">'+more.map(x=>'<em class="'+(x.kind==='half'?'halfFlag':'')+'" style="'+css(x.k,st)+'">'+esc(x.text)+'</em>').join('')+'</span>':'')+'</button>'
  }).join('');
  $('cards').insertAdjacentHTML('beforeend','<button id="gridSave" aria-label="保存个人班表">'+icon('image')+'保存班表</button>');
  $('gridSave').onclick=()=>$('personalSave').click();
@@ -1429,13 +1564,18 @@ function render(){
   let label=list[i].day;
   return '<tr class="'+(i>=5?'weekend ':'')+(data.marks.includes(i)?'clash':'')+'"><td><button class="dayname" data-day="'+i+'">'+label+'<small>'+list[i].date+'</small></button></td>'+r.map((s,k)=>{
    let items=Rota.parts(s);
-   return '<td><button class="cell '+(!items.length?'empty':'')+'" data-day="'+i+'" data-key="'+k+'" aria-label="'+label+Rota.types[k]+' '+esc(s||'空')+'">'+(items.map(n=>'<span class="tag '+((k===2?Rota.tokens(n,new Set(data.people)).some(o=>o.name===who):n===who)?'me':'')+'" style="'+css(k,st)+'">'+esc(n)+'</span>').join('')||'—')+'</button></td>'
+   return '<td><button class="cell '+(!items.length?'empty':'')+'" data-day="'+i+'" data-key="'+k+'" aria-label="'+label+Rota.types[k]+' '+esc(s||'空')+'">'+(items.map(n=>'<span class="tag '+((k===2?Rota.tokens(n,new Set(data.people)).some(o=>o.name===who):n===who)?'me':'')+'" style="'+css(k,st)+'">'+esc(Team.readable(n,k))+'</span>').join('')||'—')+'</button></td>'
   }).join('')+'</tr>'
  }).join('')+'</tbody>';
  $('notes').value=a.notes;grow();$('undo').disabled=!undo.length;$('follow').checked=a.follow;$('check').hidden=!a.source;showReview();
 }
-function showItem(item,write=true){a=item;undo=[];if(write)save();render();scrollHome()}
+function showItem(item,write=true){a=Team.rowInfo(item);undo=[];if(write)save();render();scrollHome()}
 function choosePerson(){
+ if(Team.active){
+  open('查看个人班表','<div class="fiveNames">'+Team.names.map((name,i)=>'<button data-member="'+i+'" aria-pressed="'+(name===db.who)+'">'+name+'</button>').join('')+'</div>');
+  body.querySelectorAll('[data-member]').forEach(b=>b.onclick=()=>choose(Team.names[+b.dataset.member]));
+  return
+ }
  let people=[...new Set([homePerson,...Rota.analyze(a).people,db.who])];
  open('查看个人班表','<div class="choices">'+people.map((n,i)=>'<button data-id="'+i+'" class="'+(n===db.who?'primary':'')+'">'+esc(n)+'</button>').join('')+'</div>'+field('姓名或排班中的简称',db.who,'who','maxlength="12"')+actions('切换'));
  function choose(n){if(!n)return;db.who=n;persist();render();close()}
@@ -1443,7 +1583,90 @@ function choosePerson(){
  $('confirm').onclick=()=>choose($('who').value.trim());$('who').onkeydown=e=>{if(e.key==='Enter')$('confirm').click()}
 }
 $('person').onclick=choosePerson;
+function teamEdit(i,focus,returnToReview=false){
+ const r=a.rows[i],draft=r.map((s,k)=>Team.cell(s,k).parts.slice());
+ const names=Team.names;
+ let linked=a.follow;
+ const opts=[['早班',0,''],['晚班',1,''],['全天休',2,''],['休半天',2,'半'],['随访',3,'']];
+ const more=[['上午休',2,'上午'],['下午休',2,'下午'],['培训',2,'培训'],['学习',2,'学习'],['爬山',2,'爬山'],['出差',2,'出差']];
+ const all=opts.concat(more);
+ const values=()=>draft.map(p=>p.join('/'));
+ function pickers(start,end){
+  return all.slice(start,end).map(([label,k],j)=>'<div class="pickLine kind'+(start+j)+'" style="'+css(k,db.style)+'"><strong>'+label+'</strong>'+names.map((n,h)=>'<button type="button" data-pick="'+(start+j)+'-'+h+'" aria-label="'+n+label+'">'+n+'</button>').join('')+'</div>').join('')
+ }
+ open(Rota.days[i]+' · '+Rota.plus(a.date,i),'<div id="teamPick">'+
+  '<div id="dayChoice" aria-live="polite"></div>'+pickers(0,5)+
+  '<details id="morePick"><summary>上下午与其他安排</summary>'+pickers(5,all.length)+'</details>'+
+  '<div id="resolveTeam"></div><small>点姓名安排，再点一次取消。半休可与早晚班、培训并列。</small></div>'+
+  actions('保存安排','<button id="backPick">取消</button>'));
+ $('morePick').open=draft[2].some(t=>more.some(([,k,s])=>t.endsWith(s)));
+ function paint(){
+  const tmp=clone(a);tmp.rows[i]=values();tmp.unclear=(tmp.unclear||[]).filter(d=>d!==i);
+  const user=personal(tmp,db.who,db.style)[i];
+  $('dayChoice').textContent=db.who+'  ·  '+user.items.map(o=>o.text).join(' ＋ ');
+  $('teamPick').querySelectorAll('[data-pick]').forEach(b=>{
+    let [j,h]=b.dataset.pick.split('-').map(Number),[,k,s]=all[j],n=names[h];
+    let on=draft[k].includes(n+s);
+    b.setAttribute('aria-pressed',on?'true':'false')
+  });
+  const bad=draft.map((p,k)=>p.includes('待核')?'<button data-clear="'+k+'">'+Rota.types[k]+'有未识别人名，点此移除待核标记</button>':'').join('');
+  const clash=Rota.analyze(tmp).marks.includes(i);
+  $('resolveTeam').innerHTML=bad+(clash?'<p>当天有安排重叠，请核对后再保存。</p>':'')+(linked?'<small>随访跟随晚班，手动调整随访可解除联动。</small>':'');
+  $('confirm').disabled=!!bad||Team.cell(values()[2],2).conflicts.length>0
+ }
+ $('teamPick').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clear!==undefined){
+    let k=+b.dataset.clear;draft[k]=draft[k].filter(t=>t!=='待核');
+    if(k===1&&linked)draft[3]=draft[1].slice();
+    if(k===3)linked=false;
+    paint();return
+  }
+  let [j,h]=b.dataset.pick.split('-').map(Number),[,k,s]=all[j],n=names[h],text=n+s;
+  const on=draft[k].includes(text);
+  if(k===2&&['','半','上午','下午'].includes(s)){
+   draft[k]=draft[k].filter(t=>!['','半','上午','下午'].some(m=>n+m===t))
+  }else draft[k]=draft[k].filter(t=>t!==text);
+  if(!on)draft[k].push(text);
+  if(k===3)linked=false;
+  if(k===1&&linked)draft[3]=draft[1].slice();
+  paint()
+ };
+ $('backPick').onclick=()=>returnToReview?reviewItem():close();
+ $('confirm').onclick=()=>{
+  update(()=>{
+   a.rows[i]=values();a.follow=linked;a.unclear=(a.unclear||[]).filter(d=>d!==i);
+   a.risk=(a.risk||[]).filter(p=>!p.startsWith(i+'-'));if(!a.risk.length)a.warning='';
+   a.confirmedNames=names.slice()
+  });
+  if(returnToReview)reviewItem();else close()
+ };
+ paint()
+}
+function teamReview(){
+ const hasPhoto=comparePhoto&&photoFor===a.id;
+ let risk=new Set(a.risk||[]),bad=false;
+ const grid=a.rows.map((row,i)=>'<button class="checkDay" data-editday="'+i+'"><strong>'+Rota.days[i]+'</strong>'+row.map((s,k)=>{
+  let c=Team.cell(s,k);
+  if(c.unknown.length||c.conflicts.length)bad=true;
+  return '<span class="'+(risk.has(i+'-'+k)?'amber':'')+'">'+(c.parts.map(t=>'<i class="'+(k===2&&/半|上午|下午/.test(t)?'halfFlag':'')+'">'+esc(Team.readable(t,k))+'</i>').join('')||'—')+'</span>'
+ }).join('')+'</button>').join('');
+ open(hasPhoto?'对照原图核对':'核对班次',
+  (hasPhoto?'<div id="sourceCompare"><img alt="点图放大" src="'+comparePhoto+'"></div>':'')+
+  '<small>点日期行修改当天安排。橙色格请优先核对。</small>'+
+  '<div class="checkDay checkLabel"><b></b><b>早</b><b>晚</b><b>休息与活动</b><b>随访</b></div>'+grid+
+  (bad?'<p>请先处理待核人名或重复的休息安排。</p>':'')+
+  '<details class="reviewDetails"><summary>查看排班原文</summary><div>'+esc(a.source)+'</div></details>'+
+  actions('确认核对','<button id="editDetected">改原文</button>'));
+ if(hasPhoto)$('sourceCompare').onclick=e=>e.target.classList.toggle('zoom');
+ body.querySelectorAll('[data-editday]').forEach(el=>el.onclick=()=>teamEdit(+el.dataset.editday,0,true));
+ $('confirm').disabled=bad;
+ $('confirm').onclick=()=>{update(()=>{a.reviewed=true;a.risk=[];a.unclear=[];a.warning='';a.flags=(a.flags||[]).filter(v=>v.includes('出现多段'))});close();toast('核对结果已保存')};
+ $('editDetected').onclick=()=>$('check').click()
+}
+
 function edit(i,focus=0){
+ if(Team.active)return teamEdit(i,focus);
  let r=a.rows[i],list=Rota.analyze(a).people;
  open(Rota.days[i]+' · '+Rota.plus(a.date,i),r.map((v,k)=>field(Rota.types[k],v,'f'+k,'maxlength="120" placeholder="'+(k===2?'如：云半/方全/林培训':'可用 / 分隔多人')+'"')).join('')+'<div id="quick" class="choices">'+list.slice(0,15).map((n,j)=>'<button data-id="'+j+'">'+esc(n)+'</button>').join('')+'<button id="clearCell">清空</button></div><small>点人名可添加或移除。全休写“云全”，半天写“云半”。'+(a.follow?'修改随访会解除与晚班的联动。':'')+'</small>'+actions());
  let k=focus;
@@ -1526,8 +1749,8 @@ async function importFile(file){
  }
 }
 for(let id of ['file','photo'])$(id).onchange=e=>{let file=e.target.files[0];e.target.value='';importFile(file)};
-document.addEventListener('paste',e=>{if(modal.open||!$('stock').hidden)return;let im=e.clipboardData?.files[0];if(im?.type.startsWith('image/')){e.preventDefault();importFile(im)}});
-for(let ev of ['dragover','dragleave','drop'])document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop'&&!modal.open&&$('stock').hidden)importFile(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{if(modal.open||$('planner').hidden)return;let im=e.clipboardData?.files[0];if(im?.type.startsWith('image/')){e.preventDefault();importFile(im)}});
+for(let ev of ['dragover','dragleave','drop'])document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop'&&!modal.open&&!$('planner').hidden)importFile(e.dataTransfer.files[0])});
 $('new').onclick=()=>{showItem(Rota.blank());toast('已新建下周空表，点击日期填写')};
 $('demoLoad').onclick=()=>{db.who=homePerson;showItem(demo())};
 $('history').onclick=function history(){
@@ -1564,18 +1787,19 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(s);toast('全员班表已复制')}
  catch{open('复制全员班表','<textarea id="copyArea" rows="9">'+esc(s)+'</textarea><p>长按文字并选择复制。</p>'+actions('复制'));$('copyArea').select();$('confirm').onclick=()=>{$('copyArea').select();if(document.execCommand('copy')){close();toast('已复制')}}}
 };
-$('help').onclick=()=>open('使用帮助','<p><b>导入一周</b><br>每次选择一张正向的微信排班截图，或拍摄清楚的文字。可识别“早、晚、休、随访”后面按星期列人名的格式。手写和复杂网格表请改用文字录入。</p><p><b>日期与班次</b><br>以本机提交日的下一个周一为起点。点击日期可改周。两段休息只用最后一段。只有原文明确提到随访由晚班负责，才自动联动。</p><p><b>查看个人班表</b><br>点击名字可换人。当天早晚班都有记录，且本人未列入早、晚、休时，显示正常班。早晚班缺失时，无明确安排的日期会显示待核对。半休和随访可与其他安排并列。</p><p><b>保存</b><br>点击日期卡片或表格任意格修改。导出 Excel 包含个人和全员两张表。历史只在本设备当前浏览器保存，请及时导出备份。</p><p><b>手机使用</b><br>在 Safari 中打开本页，可以通过分享菜单添加到主屏幕。首次识别请联网。页面底部显示离线可用后可断网使用。不同浏览器和主屏幕应用的本地记录可能分开保存。</p>');
+$('help').onclick=()=>open('使用帮助','<p><b>导入一周</b><br>每次选择一张正向的微信排班截图，或拍摄清楚的文字。可识别“早、晚、休、随访”后面按星期列人名的格式。手写和复杂网格表请改用文字录入。</p><p><b>日期与班次</b><br>以本机提交日的下一个周一为起点。点击日期可改周。两段休息只用最后一段。只有原文明确提到随访由晚班负责，才自动联动。</p><p><b>查看个人班表</b><br>点击名字可换人。当天早晚班都有记录，且本人未列入早、晚、休时，显示正常班。早晚班缺失时，无明确安排的日期会显示待核对。点日期后，在全天休或休半天一行点姓名。半休按 0.5 天统计，可与早晚班、培训并列。</p><p><b>保存</b><br>点击日期卡片或表格任意格修改。导出 Excel 包含个人和全员两张表。历史只在本设备当前浏览器保存，请及时导出备份。</p><p><b>手机使用</b><br>在 Safari 中打开本页，可以通过分享菜单添加到主屏幕。首次识别请联网。页面底部显示离线可用后可断网使用。不同浏览器和主屏幕应用的本地记录可能分开保存。</p>');
 // 可选的常用名单仅用于排查疑似错字，原图只在本次页面内显示。
 let comparePhoto=null,photoFor='',originalOcr='';
-const staffList=()=>Array.isArray(db.staff)?db.staff:[];
+const staffList=()=>Team.active?Team.names:Array.isArray(db.staff)?db.staff:[];
 function staffHints(){
+ if(Team.active)return Team.names.slice();
  let names=[...staffList(),db.who,homePerson];
  for(let saved of db.items.slice(0,12))if(saved.reviewed)names.push(...Rota.analyze(saved).people);
  return [...new Set(names)].filter(n=>n&&n!=='云'&&n.length<=4)
 }
 function examine(item,lines){
  if(!lines.length)return;
- let risky=new Set(),unfamiliar=new Set(),team=staffList(),signals=[];
+ let risky=new Set(item.risk||[]),unfamiliar=new Set(),team=staffList(),signals=[];
  const review=(i,k)=>risky.add(i+'-'+k);
  if(team.length)item.confirmedNames=team.slice();
  let data=Rota.analyze(item),frequencies=new Map();
@@ -1632,12 +1856,14 @@ function rememberPhoto(c,rows,item){
  comparePhoto=snap.toDataURL('image/jpeg',.93);photoFor=item.id;originalOcr=item.source;
 }
 function showStaff(){
+ if(Team.active)return choosePerson();
  open('常用人名','<p>填写排班里使用的姓名或简称，用空格或顿号分开。识别后会标出名单以外的人名，方便检查。可留空。</p>'+field('核对名单',staffList().join('、'),'staffInput','maxlength="180" placeholder="如：安、林、方、唐"')+'<small>名单只保存在当前浏览器。对照原图确认后再使用。</small>'+actions('保存名单'));
  $('confirm').onclick=()=>{
   db.staff=[...new Set(Rota.parts($('staffInput').value.trim()))].filter(s=>s.length<=12);persist();close();toast(db.staff.length?'已保存 '+db.staff.length+' 个常用人名':'已清空常用名单')
  }
 }
 function reviewItem(){
+ if(Team.active)return teamReview();
  let hasPhoto=comparePhoto&&photoFor===a.id;
  let groups=[...new Set([...staffList(),...Rota.analyze(a).people,db.who])].filter(n=>n.length<6).slice(0,24);
  let temp=clone(a.rows),risk=new Set(a.risk||[]),follow=a.follow;
@@ -2006,22 +2232,80 @@ const Stock=(()=>{
  $('help').onclick=()=>{if($('stock').hidden)return oldHelp();
   open('耗材核对','<p>切换分类或搜索品名。点数量，上下滑动选择数字和单位。点确定后，核对无误再打勾。也可以点键盘输入。改变内容后要重新打勾。未填的项目可以留空。</p><p>点名称可以改品名或规格。单位可按实际包装修改。生成时只列已勾选项，点复制清单就能粘贴到微信。</p><p>“新建清单”清空本次数量与勾选。当前草稿和最近 30 份清单仅保存在本浏览器。</p>')
  };
- function switchPage(stock,remember=false){
+ const tasks=(()=>{
+ const store='kitty_work_tasks_v1',today=()=>Rota.iso(new Date());
+ let list=[];
+ try{const saved=JSON.parse(localStorage.getItem(store));if(Array.isArray(saved))list=saved}catch{}
+ function save(){
+  try{localStorage.setItem(store,JSON.stringify(list))}catch{toast('浏览器无法保存，请先备份提醒')}
+  draw()
+ }
+ function draw(){
+  let day=today(),now=day+'T'+new Date().toTimeString().slice(0,5),pending=list.filter(t=>!t.done);
+  $('toTasks').classList.toggle('hasTodo',!!pending.length);
+  $('taskInfo').textContent=pending.length?'还有 '+pending.length+' 件事待完成':list.length?'今天也辛苦啦，任务都完成了':'把上班要做的小事记在这里';
+  const card=t=>{
+   let date=t.date===day?'今天':t.date===Rota.plus(day,1)?'明天':t.date.replaceAll('-','/');
+   let late=!t.done&&(t.date<day||t.time&&t.date+'T'+t.time<now);
+   return '<article class="job '+(t.done?'finished':'')+'" data-task="'+esc(t.id)+'"><button class="jobTick" role="checkbox" aria-label="完成 '+esc(t.text)+'" aria-checked="'+!!t.done+'">'+(t.done?'✓':'')+'</button><button class="jobBody"><b>'+esc(t.text)+'</b><small class="'+(late?'late':'')+'">'+(late?'已过期 · ':'')+esc(date+' '+t.time)+'</small></button>'+(t.done?'':'<button class="jobCal">日历</button>')+'</article>'
+  };
+  let done=list.filter(t=>t.done);
+  $('taskList').innerHTML=pending.sort((a,b)=>(a.date+(a.time||'23:59')).localeCompare(b.date+(b.time||'23:59'))).map(card).join('')+
+   (done.length?'<h3>已完成 · '+done.length+'</h3>'+done.map(card).join(''):'')+
+   (!list.length?'<button id="taskEmpty"><svg viewBox="0 0 100 79"><use href="#hold1"/></svg>记下第一件事</button>':'')
+ }
+ function editTask(t){
+  open(t?'编辑工作提醒':'新建工作提醒','<label class="field"><span>要做什么</span><textarea id="jobText" maxlength="300" rows="3" placeholder="例如，交班前核对耗材">'+esc(t?.text||'')+'</textarea></label>'+field('日期',t?.date||today(),'jobDate','type="date"')+field('时间（可选）',t?.time||'','jobTime','type="time"')+'<small>保存后可点「日历」导出，再添加到手机日历。</small>'+actions('保存提醒',t?'<button class="red" id="jobDel">删除</button>':''));
+  if(t)$('jobDel').onclick=()=>{if(confirm('删除这条工作提醒？')){list=list.filter(v=>v!==t);save();close()}};
+  $('confirm').onclick=()=>{
+   let text=$('jobText').value.trim(),date=$('jobDate').value,time=$('jobTime').value;
+   if(!text||!date){let input=$(text?'jobDate':'jobText');input.required=true;input.focus();if(!text)input.value='';input.reportValidity();return}
+   if(t)Object.assign(t,{text,date,time});
+   else list.unshift({text,date,time,id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),done:false});
+   close();save()
+  }
+ }
+ function calendar(t){
+  const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const start=new Date(t.date+'T'+(t.time||'09:00'));
+  let title=t.text.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&');
+  const fold=s=>{let out='',n=0;for(let ch of s){let size=new TextEncoder().encode(ch).length;if(n+size>74){out+='\r\n ';n=1}out+=ch;n+=size}return out};
+  const file=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Qingban//Tasks//ZH','BEGIN:VEVENT','UID:'+t.id+'@qingban.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(new Date(+start+900000)),'SUMMARY:'+title,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:工作提醒','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+  previewURL=URL.createObjectURL(new Blob([file],{type:'text/calendar;charset=utf-8'}));
+  open('添加到日历','<p>'+esc(t.text)+'</p><p>'+esc(t.date)+' '+(t.time||'09:00（未选时间）')+'</p><small>打开日历文件，在手机日历中确认添加并检查提醒时间。之后修改、完成或删除网页里的事项，日历不会同步更新。</small><a class="jobExport" download="工作提醒.ics" href="'+previewURL+'">下载日历文件</a>')
+ }
+ $('addTask').onclick=()=>editTask();
+ $('taskList').onclick=e=>{
+  if(e.target.closest('#taskEmpty'))return editTask();
+  let el=e.target.closest('[data-task]');if(!el)return;
+  const t=list.find(v=>v.id===el.dataset.task);
+  if(e.target.closest('.jobTick')){
+   const r=el.querySelector('.jobTick').getBoundingClientRect();
+   t.done=!t.done;save();if(t.done)sprinkle($('taskInfo'),false,r)
+  }else if(e.target.closest('.jobCal'))calendar(t);
+  else editTask(t)
+ };
+ draw();setInterval(()=>{if(!$('taskPane').hidden&&!modal.open)draw()},60000);
+ return {draw}
+})();
+
+
+function switchPage(stock,remember=false,task=false){
   if(busy){toast('请等排班识别完成');return}
-  document.body.classList.toggle('stockActive',stock);$('stock').hidden=!stock;$('planner').hidden=stock;
-  $('stockHistory').hidden=!stock;$('history').hidden=stock;
-  for(let [id,on] of [['toStock',stock],['toRota',!stock]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}
+  document.body.classList.toggle('stockActive',stock);$('stock').hidden=!stock;$('planner').hidden=stock||task;$('taskPane').hidden=!task;document.body.classList.toggle('taskActive',task);if(task)tasks.draw();
+  $('stockHistory').hidden=!stock;$('history').hidden=stock||task;
+  for(let [id,on] of [['toStock',stock],['toRota',!stock&&!task],['toTasks',task]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}
   $('local').textContent=stock?'仅保存在本机':'本机识别，图片不上传';
-  document.title=(stock?'耗材清单':'轻班表')+' · Hello Kitty 主题预览';
+  document.title=(task?'工作提醒':stock?'耗材清单':'轻班表')+' · Hello Kitty 主题预览';
   if(stock)draw();else grow();
   if(remember){
-   let u=new URL(location.href),params=new URLSearchParams(u.hash.slice(1));params.set('tab',stock?'stock':'week');u.hash=params.toString();
+   let u=new URL(location.href),params=new URLSearchParams(u.hash.slice(1));params.set('tab',task?'tasks':stock?'stock':'week');u.hash=params.toString();
    try{history.replaceState(null,'',u.href)}catch{}
    window.scrollTo(0,0)
   }
  }
- $('toStock').onclick=()=>switchPage(true,true);$('toRota').onclick=()=>switchPage(false,true);
- function route(){let hash=new URLSearchParams(location.hash.slice(1));switchPage(hash.has('tab')?hash.get('tab')==='stock':true)}
+ $('toTasks').onclick=()=>switchPage(false,true,true);$('toStock').onclick=()=>switchPage(true,true);$('toRota').onclick=()=>switchPage(false,true);
+ function route(){let hash=new URLSearchParams(location.hash.slice(1));switchPage(hash.has('tab')?hash.get('tab')==='stock':true,false,hash.get('tab')==='tasks')}
  window.addEventListener('hashchange',route);
  route();
  return {collect,poster,asText}
